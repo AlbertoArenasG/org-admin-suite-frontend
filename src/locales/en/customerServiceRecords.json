@@ -47,7 +47,7 @@
     "rowActions": "Record actions"
   },
   "filters": {
-    "searchPlaceholder": "Search by record, customer, asset, or provider...",
+    "searchPlaceholder": "Search by record, customer, asset, provider, or references...",
     "serviceTypePlaceholder": "All service types",
     "customerPlaceholder": "All customers",
     "providerPlaceholder": "All providers",
@@ -97,8 +97,25 @@
         "currentMonth": "This month",
         "nextMonth": "Next month",
         "legacyNotice": "This link preserves several legacy periods. Select a period to replace them or clear the filters."
+      },
+      "contact": "Contact",
+      "contactPlaceholder": "All contacts",
+      "recordFields": {
+        "title": "Record fields",
+        "serviceNumberDisplay": "Record number",
+        "assetName": "Asset",
+        "assetIdentifier": "Asset ID",
+        "assetBrand": "Brand",
+        "assetModel": "Model",
+        "assetSerialNumber": "Serial number",
+        "quotationReferenceNumber": "Quotation",
+        "purchaseOrderReferenceNumber": "Purchase order",
+        "invoiceReferenceNumber": "Invoice"
       }
-    }
+    },
+    "deliveredToProviderAt": "Actual dispatch to provider",
+    "returnedFromProviderAt": "Actual return from provider",
+    "deliveredToCustomerAt": "Actual delivery to customer"
   },
   "expansion": {
     "ariaLabel": "Show observations",

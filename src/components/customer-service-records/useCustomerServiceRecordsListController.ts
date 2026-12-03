@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef } from 'react';
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 
 import { fetchCustomerOptions } from '@/features/customers';
+import { fetchCustomerRelatedUserOptions } from '@/features/user-customer-relationships/userCustomerRelationshipsThunks';
 import {
   fetchCustomerServiceRecordOptions,
   fetchCustomerServiceRecordBillingStatusOptions,
@@ -38,6 +39,9 @@ export function useCustomerServiceRecordsListController() {
     (state) => state.customerServiceRecords.billingStatusOptions
   );
   const customerOptions = useAppSelector((state) => state.customers.options);
+  const relatedUserOptions = useAppSelector(
+    (state) => state.userCustomerRelationships.relatedOptions
+  );
   const userId = useAppSelector((state) => state.auth.user?.id ?? null);
   const preferencesHydrated = useDataTablePreferencesStore((state) => state.hasHydrated);
   const preferredLimit = useDataTablePreferencesStore((state) =>
@@ -137,6 +141,11 @@ export function useCustomerServiceRecordsListController() {
   }, [customerOptions.status, dispatch]);
 
   useEffect(() => {
+    if (filters.customerId && relatedUserOptions.customerId !== filters.customerId)
+      void dispatch(fetchCustomerRelatedUserOptions({ customerId: filters.customerId }));
+  }, [dispatch, filters.customerId, relatedUserOptions.customerId]);
+
+  useEffect(() => {
     if (!initialized) return;
     refetch();
   }, [initialized, refetch]);
@@ -179,6 +188,10 @@ export function useCustomerServiceRecordsListController() {
     refetchBillingStatusOptions: () =>
       void dispatch(fetchCustomerServiceRecordBillingStatusOptions()),
     customerOptions,
+    relatedUserOptions,
+    loadCustomerUsers: (customerId: string | null) => {
+      if (customerId) void dispatch(fetchCustomerRelatedUserOptions({ customerId }));
+    },
     page,
     limit,
     search,

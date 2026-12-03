@@ -18,6 +18,10 @@ import type {
   CustomerServiceRecordOption,
   CustomerServiceRecordsListFilters,
 } from '@/features/customer-service-records';
+import {
+  CustomerServiceRecordTextFilterFields,
+  recordTextFilterKeys,
+} from './CustomerServiceRecordTextFilterFields';
 
 import {
   areCustomerServiceRecordsFilterDialogValuesEqual,
@@ -34,6 +38,10 @@ interface CustomerServiceRecordsFilterDialogProps {
   filters: CustomerServiceRecordsListFilters;
   serviceTypes: CustomerServiceRecordOption[];
   customers: CustomerServiceRecordOption[];
+  customerUsers: CustomerServiceRecordOption[];
+  customerUsersCustomerId: string | null;
+  customerUsersLoading: boolean;
+  onCustomerChange: (customerId: string | null) => void;
   providers: CustomerServiceRecordOption[];
   billingStatuses: CustomerServiceRecordOption[];
   billingStatusOptionsError: string | null;
@@ -51,6 +59,9 @@ const dateFields: Array<TableFilterDateField & { translationKey: string }> = [
     translationKey: 'customerDeliveryAt',
   },
   { id: 'providerEstimatedReturnAt', label: '', translationKey: 'providerReturnAt' },
+  { id: 'deliveredToProviderAt', label: '', translationKey: 'deliveredToProviderAt' },
+  { id: 'returnedFromProviderAt', label: '', translationKey: 'returnedFromProviderAt' },
+  { id: 'deliveredToCustomerAt', label: '', translationKey: 'deliveredToCustomerAt' },
 ];
 
 const statusLabelKeys = {
@@ -64,6 +75,10 @@ export function CustomerServiceRecordsFilterDialog({
   filters,
   serviceTypes,
   customers,
+  customerUsers,
+  customerUsersCustomerId,
+  customerUsersLoading,
+  onCustomerChange,
   providers,
   billingStatuses,
   billingStatusOptionsError,
@@ -199,14 +214,30 @@ export function CustomerServiceRecordsFilterDialog({
                 label={t('filters.dialog.customer')}
                 options={customers}
                 selectedValues={draft.customerId ? [draft.customerId] : []}
-                onSelectedValuesChange={(values) =>
-                  setDraft((current) => ({ ...current, customerId: values[0] ?? null }))
-                }
+                onSelectedValuesChange={(values) => {
+                  const customerId = values[0] ?? null;
+                  setDraft((current) => ({ ...current, customerId, customerUserId: null }));
+                  onCustomerChange(customerId);
+                }}
                 placeholder={t('filters.customerPlaceholder')}
                 orientation="responsive"
                 searchable
                 searchPlaceholder={t('filters.dialog.searchOptions')}
                 loading={loadingOptions}
+              />
+              <TableFilterSelect
+                label={t('filters.dialog.contact')}
+                options={customerUsersCustomerId === draft.customerId ? customerUsers : []}
+                selectedValues={draft.customerUserId ? [draft.customerUserId] : []}
+                onSelectedValuesChange={(values) =>
+                  setDraft((current) => ({ ...current, customerUserId: values[0] ?? null }))
+                }
+                placeholder={t('filters.dialog.contactPlaceholder')}
+                orientation="responsive"
+                searchable
+                searchPlaceholder={t('filters.dialog.searchOptions')}
+                loading={customerUsersLoading}
+                disabled={!draft.customerId}
               />
               <TableFilterSelect
                 label={t('filters.dialog.operationalStatus')}
@@ -277,6 +308,21 @@ export function CustomerServiceRecordsFilterDialog({
                 }
                 placeholder={t('filters.providerStatePlaceholder')}
                 orientation="responsive"
+              />
+            </TableFilterSection>
+
+            <TableFilterSection title={t('filters.dialog.recordFields.title')}>
+              <CustomerServiceRecordTextFilterFields
+                values={draft}
+                labels={
+                  Object.fromEntries(
+                    recordTextFilterKeys.map((key) => [
+                      key,
+                      t(`filters.dialog.recordFields.${key}`),
+                    ])
+                  ) as Record<(typeof recordTextFilterKeys)[number], string>
+                }
+                onChange={(key, value) => setDraft((current) => ({ ...current, [key]: value }))}
               />
             </TableFilterSection>
 

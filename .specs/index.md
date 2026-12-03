@@ -1,5 +1,7 @@
 # Frontend Specs Index
 
+- [customer-service-record-list-filters-frontend](./2026/2026-12/2026-12-02_2300_customer-service-record-list-filters-frontend/00-definition.md) - Completada; validación manual confirmada por el usuario
+
 - [client-access-five-views](./2026/2026-11/2026-11-24_1732_client_access_five_views/00-definition.md) - Completada
 
 - [service-package-record-conversion-frontend](./2026/2026-11/2026-11-11_2044_service-package-record-conversion-frontend/00-definition.md) - completada

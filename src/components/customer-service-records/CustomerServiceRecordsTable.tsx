@@ -59,6 +59,8 @@ export function CustomerServiceRecordsTable({
     billingStatusOptions,
     refetchBillingStatusOptions,
     customerOptions,
+    relatedUserOptions,
+    loadCustomerUsers,
     page,
     limit,
     search,
@@ -167,6 +169,13 @@ export function CustomerServiceRecordsTable({
               value: item.id,
               label: item.companyName,
             }))}
+            customerUsers={relatedUserOptions.users.map((user) => ({
+              value: user.id,
+              label: user.fullName,
+            }))}
+            customerUsersCustomerId={relatedUserOptions.customerId}
+            customerUsersLoading={relatedUserOptions.status === 'loading'}
+            onCustomerChange={loadCustomerUsers}
             providers={options.providers}
             billingStatuses={billingStatusOptions.items}
             billingStatusOptionsError={billingStatusOptions.error}

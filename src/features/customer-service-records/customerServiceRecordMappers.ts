@@ -149,6 +149,9 @@ export type ApiCustomerServiceRecordListItem = {
   billing_notification: ApiBillingNotification;
   invoice_status?: ApiLocalizedValue | null;
   estimated_payment_at?: string | null;
+  issued_at?: string | null;
+  delivered_at?: string | null;
+  paid_at?: string | null;
   customer_delivery: {
     received_at: string | null;
     estimated_delivery_at: string | null;
@@ -353,6 +356,9 @@ export function mapCustomerServiceRecordListItem(
     billingNotification: mapBillingNotification(value.billing_notification),
     invoiceStatus: value.invoice_status ? mapLocalizedValue(value.invoice_status) : null,
     estimatedPaymentAt: value.estimated_payment_at ?? null,
+    issuedAt: value.issued_at ?? null,
+    deliveredAt: value.delivered_at ?? null,
+    paidAt: value.paid_at ?? null,
     customerDelivery: {
       receivedAt: value.customer_delivery.received_at,
       estimatedDeliveryAt: value.customer_delivery.estimated_delivery_at,

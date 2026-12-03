@@ -129,6 +129,23 @@ export const fetchCustomerServiceRecords = createAsyncThunk<
   if (typeof filters.hasProvider === 'boolean')
     query.set('has_provider', String(filters.hasProvider));
 
+  const textFilters: Array<[keyof typeof filters, string]> = [
+    ['serviceNumberDisplay', 'service_number_display'],
+    ['customerUserId', 'customer_user_id'],
+    ['assetName', 'asset_name'],
+    ['assetIdentifier', 'asset_identifier'],
+    ['assetBrand', 'asset_brand'],
+    ['assetModel', 'asset_model'],
+    ['assetSerialNumber', 'asset_serial_number'],
+    ['quotationReferenceNumber', 'quotation_reference_number'],
+    ['purchaseOrderReferenceNumber', 'purchase_order_reference_number'],
+    ['invoiceReferenceNumber', 'invoice_reference_number'],
+  ];
+  textFilters.forEach(([key, parameter]) => {
+    const value = filters[key];
+    if (typeof value === 'string' && value.trim()) query.set(parameter, value.trim());
+  });
+
   const dateFilters: Array<[keyof typeof filters, string]> = [
     ['requestedAtFrom', 'requested_at_from'],
     ['requestedAtTo', 'requested_at_to'],
@@ -138,6 +155,12 @@ export const fetchCustomerServiceRecords = createAsyncThunk<
     ['estimatedCustomerDeliveryAtTo', 'estimated_customer_delivery_at_to'],
     ['providerEstimatedReturnAtFrom', 'provider_estimated_return_at_from'],
     ['providerEstimatedReturnAtTo', 'provider_estimated_return_at_to'],
+    ['deliveredToProviderAtFrom', 'delivered_to_provider_at_from'],
+    ['deliveredToProviderAtTo', 'delivered_to_provider_at_to'],
+    ['returnedFromProviderAtFrom', 'returned_from_provider_at_from'],
+    ['returnedFromProviderAtTo', 'returned_from_provider_at_to'],
+    ['deliveredToCustomerAtFrom', 'delivered_to_customer_at_from'],
+    ['deliveredToCustomerAtTo', 'delivered_to_customer_at_to'],
   ];
   dateFilters.forEach(([key, parameter]) => {
     const value = filters[key];

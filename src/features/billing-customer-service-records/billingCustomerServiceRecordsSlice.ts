@@ -15,6 +15,7 @@ import {
 import {
   fetchBillingCustomerServiceRecordDetail,
   fetchBillingCustomerServiceRecordStatusOptions,
+  fetchBillingCustomerServiceRecordServiceTypeOptions,
   fetchBillingCustomerServiceRecords,
   markBillingCustomerServiceRecordInvoiced,
   updateBillingCustomerServiceRecordInvoice,
@@ -46,6 +47,7 @@ const initialState: BillingCustomerServiceRecordsState = {
   },
   detail: { record: null, status: 'idle', error: null, currentRecordId: null },
   options: { items: [], status: 'idle', error: null },
+  serviceTypeOptions: { items: [], status: 'idle', error: null },
   mutations: {
     invoiceStatus: 'idle',
     invoiceError: null,
@@ -116,6 +118,18 @@ const billingCustomerServiceRecordsSlice = createSlice({
         state.options.status = 'failed';
         state.options.error =
           action.payload ?? action.error.message ?? 'No fue posible obtener opciones';
+      })
+      .addCase(fetchBillingCustomerServiceRecordServiceTypeOptions.pending, (state) => {
+        state.serviceTypeOptions.status = 'loading';
+        state.serviceTypeOptions.error = null;
+      })
+      .addCase(fetchBillingCustomerServiceRecordServiceTypeOptions.fulfilled, (state, action) => {
+        state.serviceTypeOptions.status = 'succeeded';
+        state.serviceTypeOptions.items = action.payload;
+      })
+      .addCase(fetchBillingCustomerServiceRecordServiceTypeOptions.rejected, (state, action) => {
+        state.serviceTypeOptions.status = 'failed';
+        state.serviceTypeOptions.error = action.payload ?? action.error.message ?? null;
       })
       .addCase(updateBillingCustomerServiceRecordInvoice.pending, (state) => {
         state.mutations.invoiceStatus = 'loading';

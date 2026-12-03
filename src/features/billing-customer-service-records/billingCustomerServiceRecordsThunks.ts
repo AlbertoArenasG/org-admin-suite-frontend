@@ -9,6 +9,10 @@ import {
 import { uploadCustomerServiceRecordFilesRequest } from '@/features/customer-service-records/customerServiceRecordFileUpload';
 import { ApiError, jsonRequest } from '@/lib/api-client';
 import type { RootState } from '@/store';
+import {
+  buildBillingCustomerServiceRecordsQuery,
+  emptyBillingCustomerServiceRecordsFilters,
+} from '@/utils/billingCustomerServiceRecordsQuery';
 import type {
   BillingCustomerServiceRecord,
   BillingCustomerServiceRecordMutationError,
@@ -38,10 +42,13 @@ export const fetchBillingCustomerServiceRecords = createAsyncThunk<
   const token = getAuthToken(thunkAPI.getState());
   if (!token) return thunkAPI.rejectWithValue('No hay token de autenticación');
 
-  const { page = 1, limit = 10, search, billingStatus } = params;
-  const query = new URLSearchParams({ page: String(page), limit: String(limit) });
-  if (search?.trim()) query.set('search', search.trim());
-  if (billingStatus) query.set('billing_status', billingStatus);
+  const { page = 1, limit = 10, search, filters } = params;
+  const query = buildBillingCustomerServiceRecordsQuery({
+    page,
+    limit,
+    search: search ?? '',
+    filters: { ...emptyBillingCustomerServiceRecordsFilters(), ...filters },
+  });
 
   try {
     const response = await jsonRequest<
@@ -66,6 +73,26 @@ export const fetchBillingCustomerServiceRecords = createAsyncThunk<
   } catch (error) {
     return thunkAPI.rejectWithValue(
       error instanceof Error ? error.message : 'No fue posible obtener los registros de facturación'
+    );
+  }
+});
+
+export const fetchBillingCustomerServiceRecordServiceTypeOptions = createAsyncThunk<
+  BillingCustomerServiceRecordOption[],
+  void,
+  { state: RootState; rejectValue: string }
+>('billingCustomerServiceRecords/fetchServiceTypeOptions', async (_, thunkAPI) => {
+  const token = getAuthToken(thunkAPI.getState());
+  if (!token) return thunkAPI.rejectWithValue('No hay token de autenticación');
+  try {
+    const response = await jsonRequest<Array<{ code: string; name: string }>>(
+      '/v1/customer-service-record-service-types/options',
+      { method: 'GET', headers: { Accept: 'application/json' }, token }
+    );
+    return response.data.map(({ code, name }) => ({ value: code, label: name }));
+  } catch (error) {
+    return thunkAPI.rejectWithValue(
+      error instanceof Error ? error.message : 'No fue posible obtener los tipos de servicio'
     );
   }
 });

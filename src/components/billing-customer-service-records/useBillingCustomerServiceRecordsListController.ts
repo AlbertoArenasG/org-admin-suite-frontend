@@ -6,6 +6,7 @@ import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import {
   fetchBillingCustomerServiceRecords,
   fetchBillingCustomerServiceRecordStatusOptions,
+  fetchBillingCustomerServiceRecordServiceTypeOptions,
 } from '@/features/billing-customer-service-records';
 import { useAppDispatch } from '@/hooks/useAppDispatch';
 import { useAppSelector } from '@/hooks/useAppSelector';
@@ -13,6 +14,12 @@ import { useDataTablePreferencesStore } from '@/stores/useDataTablePreferencesSt
 import {
   buildBillingCustomerServiceRecordsQuery,
   parseBillingCustomerServiceRecordsQuery,
+} from '@/utils/billingCustomerServiceRecordsQuery';
+import { fetchCustomerOptions } from '@/features/customers';
+import { fetchCustomerRelatedUserOptions } from '@/features/user-customer-relationships/userCustomerRelationshipsThunks';
+import {
+  emptyBillingCustomerServiceRecordsFilters,
+  getBillingCustomerServiceRecordsFilterCount,
 } from '@/utils/billingCustomerServiceRecordsQuery';
 import { useBillingCustomerServiceRecordsTableStore } from './useBillingCustomerServiceRecordsTableStore';
 
@@ -24,6 +31,13 @@ export function useBillingCustomerServiceRecordsListController() {
   const pendingLocalQueriesRef = useRef(new Set<string>());
   const list = useAppSelector((state) => state.billingCustomerServiceRecords.list);
   const options = useAppSelector((state) => state.billingCustomerServiceRecords.options);
+  const serviceTypeOptions = useAppSelector(
+    (state) => state.billingCustomerServiceRecords.serviceTypeOptions
+  );
+  const customerOptions = useAppSelector((state) => state.customers.options);
+  const relatedUserOptions = useAppSelector(
+    (state) => state.userCustomerRelationships.relatedOptions
+  );
   const userId = useAppSelector((state) => state.auth.user?.id ?? null);
   const preferencesHydrated = useDataTablePreferencesStore((state) => state.hasHydrated);
   const preferredLimit = useDataTablePreferencesStore((state) =>
@@ -37,7 +51,7 @@ export function useBillingCustomerServiceRecordsListController() {
   const limit = useBillingCustomerServiceRecordsTableStore((state) => state.limit);
   const search = useBillingCustomerServiceRecordsTableStore((state) => state.search);
   const appliedSearch = useBillingCustomerServiceRecordsTableStore((state) => state.appliedSearch);
-  const billingStatus = useBillingCustomerServiceRecordsTableStore((state) => state.billingStatus);
+  const filters = useBillingCustomerServiceRecordsTableStore((state) => state.filters);
   const visibleColumnIds = useBillingCustomerServiceRecordsTableStore(
     (state) => state.visibleColumnIds
   );
@@ -48,9 +62,7 @@ export function useBillingCustomerServiceRecordsListController() {
   const setAppliedSearch = useBillingCustomerServiceRecordsTableStore(
     (state) => state.setAppliedSearch
   );
-  const setBillingStatus = useBillingCustomerServiceRecordsTableStore(
-    (state) => state.setBillingStatus
-  );
+  const setFilters = useBillingCustomerServiceRecordsTableStore((state) => state.setFilters);
   const setVisibleColumnIds = useBillingCustomerServiceRecordsTableStore(
     (state) => state.setVisibleColumnIds
   );
@@ -63,10 +75,10 @@ export function useBillingCustomerServiceRecordsListController() {
         page,
         limit,
         search: appliedSearch,
-        billingStatus,
+        filters,
       })
     );
-  }, [appliedSearch, billingStatus, dispatch, limit, page]);
+  }, [appliedSearch, filters, dispatch, limit, page]);
 
   useEffect(
     () => () => {
@@ -90,7 +102,15 @@ export function useBillingCustomerServiceRecordsListController() {
 
   useEffect(() => {
     if (options.status === 'idle') void dispatch(fetchBillingCustomerServiceRecordStatusOptions());
-  }, [dispatch, options.status]);
+    if (serviceTypeOptions.status === 'idle')
+      void dispatch(fetchBillingCustomerServiceRecordServiceTypeOptions());
+    if (customerOptions.status === 'idle') void dispatch(fetchCustomerOptions());
+  }, [dispatch, options.status, serviceTypeOptions.status, customerOptions.status]);
+
+  useEffect(() => {
+    if (filters.customerId && relatedUserOptions.customerId !== filters.customerId)
+      void dispatch(fetchCustomerRelatedUserOptions({ customerId: filters.customerId }));
+  }, [dispatch, filters.customerId, relatedUserOptions.customerId]);
 
   useEffect(() => {
     const timer = window.setTimeout(() => setAppliedSearch(search.trim()), 350);
@@ -107,21 +127,12 @@ export function useBillingCustomerServiceRecordsListController() {
       page,
       limit,
       search: appliedSearch,
-      billingStatus,
+      filters,
     }).toString();
     if (next === searchParamsString) return;
     pendingLocalQueriesRef.current.add(next);
     router.replace(`${pathname}?${next}`, { scroll: false });
-  }, [
-    appliedSearch,
-    billingStatus,
-    initialized,
-    limit,
-    page,
-    pathname,
-    router,
-    searchParamsString,
-  ]);
+  }, [appliedSearch, filters, initialized, limit, page, pathname, router, searchParamsString]);
 
   useEffect(() => {
     if (!initialized || list.status !== 'succeeded') return;
@@ -144,23 +155,33 @@ export function useBillingCustomerServiceRecordsListController() {
     limit,
     search,
     appliedSearch,
-    billingStatus,
+    filters,
     visibleColumnIds,
+    serviceTypeOptions,
+    customerOptions,
+    relatedUserOptions,
     setPage,
     setLimit: setPreferredLimit,
     setSearch,
     setAppliedSearch,
-    setBillingStatus,
+    setFilters,
     setVisibleColumnIds,
     refetch,
     refetchOptions: () => void dispatch(fetchBillingCustomerServiceRecordStatusOptions()),
+    refetchServiceTypes: () => void dispatch(fetchBillingCustomerServiceRecordServiceTypeOptions()),
+    refetchCustomers: () => void dispatch(fetchCustomerOptions()),
+    loadCustomerUsers: (customerId: string | null) => {
+      if (customerId) void dispatch(fetchCustomerRelatedUserOptions({ customerId }));
+    },
     clearCriteria: () => {
       setSearch('');
       setAppliedSearch('');
-      setBillingStatus(null);
+      setFilters(emptyBillingCustomerServiceRecordsFilters());
       setPage(1);
     },
-    hasActiveCriteria: Boolean(appliedSearch || billingStatus),
+    hasActiveCriteria: Boolean(
+      appliedSearch || getBillingCustomerServiceRecordsFilterCount(filters)
+    ),
   };
 }
 

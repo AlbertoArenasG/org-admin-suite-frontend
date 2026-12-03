@@ -47,7 +47,7 @@
     "rowActions": "Acciones del registro"
   },
   "filters": {
-    "searchPlaceholder": "Buscar por folio, cliente, equipo o proveedor...",
+    "searchPlaceholder": "Buscar por folio, cliente, equipo, proveedor o referencias...",
     "serviceTypePlaceholder": "Todos los tipos de servicio",
     "customerPlaceholder": "Todos los clientes",
     "providerPlaceholder": "Todos los proveedores",
@@ -97,8 +97,25 @@
         "currentMonth": "Este mes",
         "nextMonth": "Próximo mes",
         "legacyNotice": "Este enlace conserva varios períodos heredados. Selecciona un período para reemplazarlos o limpia los filtros."
+      },
+      "contact": "Contacto",
+      "contactPlaceholder": "Todos los contactos",
+      "recordFields": {
+        "title": "Datos del registro",
+        "serviceNumberDisplay": "Folio",
+        "assetName": "Equipo",
+        "assetIdentifier": "ID de equipo",
+        "assetBrand": "Marca",
+        "assetModel": "Modelo",
+        "assetSerialNumber": "Serie",
+        "quotationReferenceNumber": "Cotización",
+        "purchaseOrderReferenceNumber": "Orden de compra",
+        "invoiceReferenceNumber": "Factura"
       }
-    }
+    },
+    "deliveredToProviderAt": "Salida real al proveedor",
+    "returnedFromProviderAt": "Retorno real del proveedor",
+    "deliveredToCustomerAt": "Entrega real al cliente"
   },
   "expansion": {
     "ariaLabel": "Mostrar observaciones",

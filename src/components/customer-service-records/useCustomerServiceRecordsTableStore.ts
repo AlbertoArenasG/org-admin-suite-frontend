@@ -57,6 +57,16 @@ const DEFAULT_VISIBLE_COLUMNS = [
 ];
 
 const EMPTY_FILTERS: CustomerServiceRecordsListFilters = {
+  serviceNumberDisplay: null,
+  customerUserId: null,
+  assetName: null,
+  assetIdentifier: null,
+  assetBrand: null,
+  assetModel: null,
+  assetSerialNumber: null,
+  quotationReferenceNumber: null,
+  purchaseOrderReferenceNumber: null,
+  invoiceReferenceNumber: null,
   operationalStatus: null,
   billingStatus: null,
   serviceTypeCode: null,
@@ -71,6 +81,12 @@ const EMPTY_FILTERS: CustomerServiceRecordsListFilters = {
   estimatedCustomerDeliveryAtTo: null,
   providerEstimatedReturnAtFrom: null,
   providerEstimatedReturnAtTo: null,
+  deliveredToProviderAtFrom: null,
+  deliveredToProviderAtTo: null,
+  returnedFromProviderAtFrom: null,
+  returnedFromProviderAtTo: null,
+  deliveredToCustomerAtFrom: null,
+  deliveredToCustomerAtTo: null,
 };
 
 function initialState() {

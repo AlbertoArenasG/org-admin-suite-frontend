@@ -8,12 +8,28 @@ import type {
   CustomerServiceRecordAttachment,
   CustomerServiceRecordLocalizedValue,
   CustomerServiceRecordInterval,
+  CustomerServiceRecordsListFilters,
 } from '@/features/customer-service-records/types';
 
 export type BillingCustomerServiceRecordStatus = Exclude<
   CustomerServiceRecordBillingStatus,
   'NOT_SUBMITTED'
 >;
+
+export type BillingCustomerServiceRecordsListFilters = Omit<
+  CustomerServiceRecordsListFilters,
+  'providerId' | 'hasProvider' | 'billingStatus'
+> & {
+  billingStatus: BillingCustomerServiceRecordStatus | null;
+  billingIssuedAtFrom: string | null;
+  billingIssuedAtTo: string | null;
+  billingDeliveredAtFrom: string | null;
+  billingDeliveredAtTo: string | null;
+  billingEstimatedPaymentAtFrom: string | null;
+  billingEstimatedPaymentAtTo: string | null;
+  billingPaidAtFrom: string | null;
+  billingPaidAtTo: string | null;
+};
 
 export type BillingCustomerServiceRecordMutationError = {
   message: string;
@@ -24,7 +40,7 @@ export interface FetchBillingCustomerServiceRecordsParams {
   page?: number;
   limit?: number;
   search?: string | null;
-  billingStatus?: BillingCustomerServiceRecordStatus | null;
+  filters?: Partial<BillingCustomerServiceRecordsListFilters>;
 }
 
 export interface BillingCustomerServiceRecordsState {
@@ -67,6 +83,11 @@ export interface BillingCustomerServiceRecordsState {
     currentRecordId: string | null;
   };
   options: {
+    items: CustomerServiceRecordOption[];
+    status: CustomerServiceRecordRequestStatus;
+    error: string | null;
+  };
+  serviceTypeOptions: {
     items: CustomerServiceRecordOption[];
     status: CustomerServiceRecordRequestStatus;
     error: string | null;

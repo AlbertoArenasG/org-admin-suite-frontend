@@ -235,6 +235,16 @@ export interface UploadedCustomerServiceRecordFile {
 }
 
 export interface CustomerServiceRecordsListFilters {
+  serviceNumberDisplay: string | null;
+  customerUserId: string | null;
+  assetName: string | null;
+  assetIdentifier: string | null;
+  assetBrand: string | null;
+  assetModel: string | null;
+  assetSerialNumber: string | null;
+  quotationReferenceNumber: string | null;
+  purchaseOrderReferenceNumber: string | null;
+  invoiceReferenceNumber: string | null;
   operationalStatus: CustomerServiceRecordOperationalStatus | null;
   billingStatus: CustomerServiceRecordBillingStatus | null;
   serviceTypeCode: string | null;
@@ -249,6 +259,12 @@ export interface CustomerServiceRecordsListFilters {
   estimatedCustomerDeliveryAtTo: string | null;
   providerEstimatedReturnAtFrom: string | null;
   providerEstimatedReturnAtTo: string | null;
+  deliveredToProviderAtFrom: string | null;
+  deliveredToProviderAtTo: string | null;
+  returnedFromProviderAtFrom: string | null;
+  returnedFromProviderAtTo: string | null;
+  deliveredToCustomerAtFrom: string | null;
+  deliveredToCustomerAtTo: string | null;
 }
 
 export interface CustomerServiceRecordsListSort {
@@ -292,6 +308,9 @@ export interface CustomerServiceRecordListItem {
   billingNotification: CustomerServiceRecordBillingNotification;
   invoiceStatus: CustomerServiceRecordLocalizedValue | null;
   estimatedPaymentAt: string | null;
+  issuedAt: string | null;
+  deliveredAt: string | null;
+  paidAt: string | null;
   customerDelivery: {
     receivedAt: string | null;
     estimatedDeliveryAt: string | null;

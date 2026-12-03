@@ -1,7 +1,8 @@
 'use client';
 
 import { create } from 'zustand';
-import type { BillingCustomerServiceRecordStatus } from '@/features/billing-customer-service-records/types';
+import type { BillingCustomerServiceRecordsListFilters } from '@/features/billing-customer-service-records/types';
+import { emptyBillingCustomerServiceRecordsFilters } from '@/utils/billingCustomerServiceRecordsQuery';
 import type { BillingCustomerServiceRecordsQuery } from '@/utils/billingCustomerServiceRecordsQuery';
 
 type Updater<T> = T | ((current: T) => T);
@@ -14,7 +15,7 @@ type BillingCustomerServiceRecordsTableState = BillingCustomerServiceRecordsQuer
   setLimit: (value: Updater<number>) => void;
   setSearch: (value: Updater<string>) => void;
   setAppliedSearch: (value: string) => void;
-  setBillingStatus: (value: BillingCustomerServiceRecordStatus | null) => void;
+  setFilters: (value: BillingCustomerServiceRecordsListFilters) => void;
   setVisibleColumnIds: (value: string[]) => void;
   syncFromUrl: (value: BillingCustomerServiceRecordsQuery) => void;
   reset: () => void;
@@ -35,7 +36,7 @@ function initialState() {
     limit: 10,
     search: '',
     appliedSearch: '',
-    billingStatus: null,
+    filters: emptyBillingCustomerServiceRecordsFilters(),
     visibleColumnIds: DEFAULT_VISIBLE_COLUMNS,
     initialized: false,
   };
@@ -52,9 +53,9 @@ export const useBillingCustomerServiceRecordsTableStore =
     setLimit: (value) => set((state) => ({ limit: resolve(value, state.limit) })),
     setSearch: (value) => set((state) => ({ search: resolve(value, state.search) })),
     setAppliedSearch: (appliedSearch) => set({ appliedSearch }),
-    setBillingStatus: (billingStatus) => set({ billingStatus }),
+    setFilters: (filters) => set({ filters }),
     setVisibleColumnIds: (visibleColumnIds) => set({ visibleColumnIds }),
-    syncFromUrl: ({ page, limit, search, billingStatus }) =>
+    syncFromUrl: ({ page, limit, search, filters }) =>
       set((state) => {
         if (
           state.initialized &&
@@ -62,7 +63,7 @@ export const useBillingCustomerServiceRecordsTableStore =
           state.limit === limit &&
           state.search === search &&
           state.appliedSearch === search.trim() &&
-          state.billingStatus === billingStatus
+          JSON.stringify(state.filters) === JSON.stringify(filters)
         )
           return state;
         return {
@@ -71,7 +72,7 @@ export const useBillingCustomerServiceRecordsTableStore =
           limit,
           search,
           appliedSearch: search.trim(),
-          billingStatus,
+          filters,
           initialized: true,
         };
       }),

@@ -24,16 +24,22 @@ export function BillingCustomerServiceRecordsTable({ controller, rowActions }: P
     limit,
     search,
     appliedSearch,
-    billingStatus,
+    filters,
+    serviceTypeOptions,
+    customerOptions,
+    relatedUserOptions,
     visibleColumnIds,
     setPage,
     setLimit,
     setSearch,
     setAppliedSearch,
-    setBillingStatus,
+    setFilters,
     setVisibleColumnIds,
     refetch,
     refetchOptions,
+    refetchServiceTypes,
+    refetchCustomers,
+    loadCustomerUsers,
     clearCriteria,
     hasActiveCriteria,
   } = controller;
@@ -100,13 +106,22 @@ export function BillingCustomerServiceRecordsTable({ controller, rowActions }: P
         },
         trailing: (
           <BillingCustomerServiceRecordsFilterDialog
-            value={billingStatus}
-            options={options.items}
-            optionsStatus={options.status}
-            optionsError={options.error}
-            onRetryOptions={refetchOptions}
+            filters={filters}
+            billingStatuses={options}
+            serviceTypes={serviceTypeOptions}
+            customers={customerOptions}
+            customerUsers={relatedUserOptions.users.map((user) => ({
+              value: user.id,
+              label: user.fullName,
+            }))}
+            customerUsersCustomerId={relatedUserOptions.customerId}
+            customerUsersLoading={relatedUserOptions.status === 'loading'}
+            onCustomerChange={loadCustomerUsers}
+            onRetryBillingStatuses={refetchOptions}
+            onRetryServiceTypes={refetchServiceTypes}
+            onRetryCustomers={refetchCustomers}
             onChange={(next) => {
-              setBillingStatus(next);
+              setFilters(next);
               setPage(1);
             }}
           />

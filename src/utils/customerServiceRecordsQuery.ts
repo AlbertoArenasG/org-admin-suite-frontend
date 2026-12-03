@@ -20,11 +20,24 @@ const DATE_FILTER_FIELDS = [
   ['receivedAtFrom', 'receivedAtTo'],
   ['estimatedCustomerDeliveryAtFrom', 'estimatedCustomerDeliveryAtTo'],
   ['providerEstimatedReturnAtFrom', 'providerEstimatedReturnAtTo'],
+  ['deliveredToProviderAtFrom', 'deliveredToProviderAtTo'],
+  ['returnedFromProviderAtFrom', 'returnedFromProviderAtTo'],
+  ['deliveredToCustomerAtFrom', 'deliveredToCustomerAtTo'],
 ] as const satisfies ReadonlyArray<
   readonly [keyof CustomerServiceRecordsListFilters, keyof CustomerServiceRecordsListFilters]
 >;
 
 const FILTER_PARAM_MAP: Record<keyof CustomerServiceRecordsListFilters, string> = {
+  serviceNumberDisplay: 'service_number_display',
+  customerUserId: 'customer_user_id',
+  assetName: 'asset_name',
+  assetIdentifier: 'asset_identifier',
+  assetBrand: 'asset_brand',
+  assetModel: 'asset_model',
+  assetSerialNumber: 'asset_serial_number',
+  quotationReferenceNumber: 'quotation_reference_number',
+  purchaseOrderReferenceNumber: 'purchase_order_reference_number',
+  invoiceReferenceNumber: 'invoice_reference_number',
   operationalStatus: 'operational_status',
   billingStatus: 'billing_status',
   serviceTypeCode: 'service_type_code',
@@ -39,6 +52,12 @@ const FILTER_PARAM_MAP: Record<keyof CustomerServiceRecordsListFilters, string> 
   estimatedCustomerDeliveryAtTo: 'estimated_customer_delivery_at_to',
   providerEstimatedReturnAtFrom: 'provider_estimated_return_at_from',
   providerEstimatedReturnAtTo: 'provider_estimated_return_at_to',
+  deliveredToProviderAtFrom: 'delivered_to_provider_at_from',
+  deliveredToProviderAtTo: 'delivered_to_provider_at_to',
+  returnedFromProviderAtFrom: 'returned_from_provider_at_from',
+  returnedFromProviderAtTo: 'returned_from_provider_at_to',
+  deliveredToCustomerAtFrom: 'delivered_to_customer_at_from',
+  deliveredToCustomerAtTo: 'delivered_to_customer_at_to',
 };
 
 export type CustomerServiceRecordsTableSorting = {
@@ -53,6 +72,16 @@ function normalizePositiveInteger(value: string | null, fallback: number, max: n
 
 function emptyFilters(): CustomerServiceRecordsListFilters {
   return {
+    serviceNumberDisplay: null,
+    customerUserId: null,
+    assetName: null,
+    assetIdentifier: null,
+    assetBrand: null,
+    assetModel: null,
+    assetSerialNumber: null,
+    quotationReferenceNumber: null,
+    purchaseOrderReferenceNumber: null,
+    invoiceReferenceNumber: null,
     operationalStatus: null,
     billingStatus: null,
     serviceTypeCode: null,
@@ -67,6 +96,12 @@ function emptyFilters(): CustomerServiceRecordsListFilters {
     estimatedCustomerDeliveryAtTo: null,
     providerEstimatedReturnAtFrom: null,
     providerEstimatedReturnAtTo: null,
+    deliveredToProviderAtFrom: null,
+    deliveredToProviderAtTo: null,
+    returnedFromProviderAtFrom: null,
+    returnedFromProviderAtTo: null,
+    deliveredToCustomerAtFrom: null,
+    deliveredToCustomerAtTo: null,
   };
 }
 
@@ -124,6 +159,34 @@ export function parseCustomerServiceRecordsFiltersFromParams(
       : params.get('has_provider') === 'false'
         ? false
         : null;
+
+  const textKeys: Array<
+    | 'serviceNumberDisplay'
+    | 'customerUserId'
+    | 'assetName'
+    | 'assetIdentifier'
+    | 'assetBrand'
+    | 'assetModel'
+    | 'assetSerialNumber'
+    | 'quotationReferenceNumber'
+    | 'purchaseOrderReferenceNumber'
+    | 'invoiceReferenceNumber'
+  > = [
+    'serviceNumberDisplay',
+    'customerUserId',
+    'assetName',
+    'assetIdentifier',
+    'assetBrand',
+    'assetModel',
+    'assetSerialNumber',
+    'quotationReferenceNumber',
+    'purchaseOrderReferenceNumber',
+    'invoiceReferenceNumber',
+  ];
+  textKeys.forEach((key) => {
+    const value = params.get(FILTER_PARAM_MAP[key]);
+    filters[key] = value?.trim() || null;
+  });
 
   const activeDateFields = DATE_FILTER_FIELDS.filter(([fromKey, toKey]) => {
     const from = params.get(FILTER_PARAM_MAP[fromKey]);
