@@ -235,16 +235,7 @@ export interface UploadedCustomerServiceRecordFile {
 }
 
 export interface CustomerServiceRecordsListFilters {
-  serviceNumberDisplay: string | null;
   customerUserId: string | null;
-  assetName: string | null;
-  assetIdentifier: string | null;
-  assetBrand: string | null;
-  assetModel: string | null;
-  assetSerialNumber: string | null;
-  quotationReferenceNumber: string | null;
-  purchaseOrderReferenceNumber: string | null;
-  invoiceReferenceNumber: string | null;
   operationalStatus: CustomerServiceRecordOperationalStatus | null;
   billingStatus: CustomerServiceRecordBillingStatus | null;
   serviceTypeCode: string | null;

@@ -28,16 +28,7 @@ const DATE_FILTER_FIELDS = [
 >;
 
 const FILTER_PARAM_MAP: Record<keyof CustomerServiceRecordsListFilters, string> = {
-  serviceNumberDisplay: 'service_number_display',
   customerUserId: 'customer_user_id',
-  assetName: 'asset_name',
-  assetIdentifier: 'asset_identifier',
-  assetBrand: 'asset_brand',
-  assetModel: 'asset_model',
-  assetSerialNumber: 'asset_serial_number',
-  quotationReferenceNumber: 'quotation_reference_number',
-  purchaseOrderReferenceNumber: 'purchase_order_reference_number',
-  invoiceReferenceNumber: 'invoice_reference_number',
   operationalStatus: 'operational_status',
   billingStatus: 'billing_status',
   serviceTypeCode: 'service_type_code',
@@ -72,16 +63,7 @@ function normalizePositiveInteger(value: string | null, fallback: number, max: n
 
 function emptyFilters(): CustomerServiceRecordsListFilters {
   return {
-    serviceNumberDisplay: null,
     customerUserId: null,
-    assetName: null,
-    assetIdentifier: null,
-    assetBrand: null,
-    assetModel: null,
-    assetSerialNumber: null,
-    quotationReferenceNumber: null,
-    purchaseOrderReferenceNumber: null,
-    invoiceReferenceNumber: null,
     operationalStatus: null,
     billingStatus: null,
     serviceTypeCode: null,
@@ -160,33 +142,7 @@ export function parseCustomerServiceRecordsFiltersFromParams(
         ? false
         : null;
 
-  const textKeys: Array<
-    | 'serviceNumberDisplay'
-    | 'customerUserId'
-    | 'assetName'
-    | 'assetIdentifier'
-    | 'assetBrand'
-    | 'assetModel'
-    | 'assetSerialNumber'
-    | 'quotationReferenceNumber'
-    | 'purchaseOrderReferenceNumber'
-    | 'invoiceReferenceNumber'
-  > = [
-    'serviceNumberDisplay',
-    'customerUserId',
-    'assetName',
-    'assetIdentifier',
-    'assetBrand',
-    'assetModel',
-    'assetSerialNumber',
-    'quotationReferenceNumber',
-    'purchaseOrderReferenceNumber',
-    'invoiceReferenceNumber',
-  ];
-  textKeys.forEach((key) => {
-    const value = params.get(FILTER_PARAM_MAP[key]);
-    filters[key] = value?.trim() || null;
-  });
+  filters.customerUserId = params.get('customer_user_id')?.trim() || null;
 
   const activeDateFields = DATE_FILTER_FIELDS.filter(([fromKey, toKey]) => {
     const from = params.get(FILTER_PARAM_MAP[fromKey]);

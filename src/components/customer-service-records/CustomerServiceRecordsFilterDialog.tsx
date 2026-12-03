@@ -18,10 +18,6 @@ import type {
   CustomerServiceRecordOption,
   CustomerServiceRecordsListFilters,
 } from '@/features/customer-service-records';
-import {
-  CustomerServiceRecordTextFilterFields,
-  recordTextFilterKeys,
-} from './CustomerServiceRecordTextFilterFields';
 
 import {
   areCustomerServiceRecordsFilterDialogValuesEqual,
@@ -308,21 +304,6 @@ export function CustomerServiceRecordsFilterDialog({
                 }
                 placeholder={t('filters.providerStatePlaceholder')}
                 orientation="responsive"
-              />
-            </TableFilterSection>
-
-            <TableFilterSection title={t('filters.dialog.recordFields.title')}>
-              <CustomerServiceRecordTextFilterFields
-                values={draft}
-                labels={
-                  Object.fromEntries(
-                    recordTextFilterKeys.map((key) => [
-                      key,
-                      t(`filters.dialog.recordFields.${key}`),
-                    ])
-                  ) as Record<(typeof recordTextFilterKeys)[number], string>
-                }
-                onChange={(key, value) => setDraft((current) => ({ ...current, [key]: value }))}
               />
             </TableFilterSection>
 

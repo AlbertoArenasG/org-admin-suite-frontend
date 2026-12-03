@@ -130,16 +130,7 @@ export const fetchCustomerServiceRecords = createAsyncThunk<
     query.set('has_provider', String(filters.hasProvider));
 
   const textFilters: Array<[keyof typeof filters, string]> = [
-    ['serviceNumberDisplay', 'service_number_display'],
     ['customerUserId', 'customer_user_id'],
-    ['assetName', 'asset_name'],
-    ['assetIdentifier', 'asset_identifier'],
-    ['assetBrand', 'asset_brand'],
-    ['assetModel', 'asset_model'],
-    ['assetSerialNumber', 'asset_serial_number'],
-    ['quotationReferenceNumber', 'quotation_reference_number'],
-    ['purchaseOrderReferenceNumber', 'purchase_order_reference_number'],
-    ['invoiceReferenceNumber', 'invoice_reference_number'],
   ];
   textFilters.forEach(([key, parameter]) => {
     const value = filters[key];

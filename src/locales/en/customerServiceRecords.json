@@ -99,19 +99,7 @@
         "legacyNotice": "This link preserves several legacy periods. Select a period to replace them or clear the filters."
       },
       "contact": "Contact",
-      "contactPlaceholder": "All contacts",
-      "recordFields": {
-        "title": "Record fields",
-        "serviceNumberDisplay": "Record number",
-        "assetName": "Asset",
-        "assetIdentifier": "Asset ID",
-        "assetBrand": "Brand",
-        "assetModel": "Model",
-        "assetSerialNumber": "Serial number",
-        "quotationReferenceNumber": "Quotation",
-        "purchaseOrderReferenceNumber": "Purchase order",
-        "invoiceReferenceNumber": "Invoice"
-      }
+      "contactPlaceholder": "All contacts"
     },
     "deliveredToProviderAt": "Actual dispatch to provider",
     "returnedFromProviderAt": "Actual return from provider",

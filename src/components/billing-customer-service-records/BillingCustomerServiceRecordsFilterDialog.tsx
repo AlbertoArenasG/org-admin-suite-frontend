@@ -10,10 +10,6 @@ import {
   TableFilterSelect,
   type TableFilterDateRangeValue,
 } from '@/components/table-filter';
-import {
-  CustomerServiceRecordTextFilterFields,
-  recordTextFilterKeys,
-} from '@/components/customer-service-records/CustomerServiceRecordTextFilterFields';
 import { Button } from '@/components/ui/button';
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
 import type {
@@ -81,7 +77,6 @@ function fromDraft(draft: Draft): BillingCustomerServiceRecordsListFilters {
     next[from] = dateRange.from;
     next[to] = dateRange.to;
   }
-  for (const key of recordTextFilterKeys) next[key] = next[key]?.trim() || null;
   return next;
 }
 
@@ -291,17 +286,6 @@ export function BillingCustomerServiceRecordsFilterDialog({
                   {t('actions.retry')}
                 </Button>
               ) : null}
-            </TableFilterSection>
-            <TableFilterSection title={t('filters.recordFields.title')}>
-              <CustomerServiceRecordTextFilterFields
-                values={draft}
-                labels={
-                  Object.fromEntries(
-                    recordTextFilterKeys.map((key) => [key, t(`filters.recordFields.${key}`)])
-                  ) as Record<(typeof recordTextFilterKeys)[number], string>
-                }
-                onChange={(key, value) => setDraft((current) => ({ ...current, [key]: value }))}
-              />
             </TableFilterSection>
             <TableFilterSection
               title={t('filters.period.title')}

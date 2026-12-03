@@ -57,18 +57,6 @@
       "serviceTypePlaceholder": "All service types",
       "searchOptions": "Search options..."
     },
-    "recordFields": {
-      "title": "Record fields",
-      "serviceNumberDisplay": "Record number",
-      "assetName": "Asset",
-      "assetIdentifier": "Asset ID",
-      "assetBrand": "Brand",
-      "assetModel": "Model",
-      "assetSerialNumber": "Serial number",
-      "quotationReferenceNumber": "Quotation",
-      "purchaseOrderReferenceNumber": "Purchase order",
-      "invoiceReferenceNumber": "Invoice"
-    },
     "period": {
       "title": "Period",
       "description": "Apply one range to one available date field.",

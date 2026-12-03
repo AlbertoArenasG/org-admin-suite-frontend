@@ -31,16 +31,7 @@ type CustomerServiceRecordsDateFilterKey =
   | 'deliveredToCustomerAtTo';
 
 export interface CustomerServiceRecordsFilterDialogValue {
-  serviceNumberDisplay: string | null;
   customerUserId: string | null;
-  assetName: string | null;
-  assetIdentifier: string | null;
-  assetBrand: string | null;
-  assetModel: string | null;
-  assetSerialNumber: string | null;
-  quotationReferenceNumber: string | null;
-  purchaseOrderReferenceNumber: string | null;
-  invoiceReferenceNumber: string | null;
   serviceTypeCode: string | null;
   customerId: string | null;
   operationalStatus: CustomerServiceRecordOperationalStatus | null;
@@ -87,16 +78,7 @@ export function clearCustomerServiceRecordsListFilters(
 ): CustomerServiceRecordsListFilters {
   return clearDateFilters({
     ...filters,
-    serviceNumberDisplay: null,
     customerUserId: null,
-    assetName: null,
-    assetIdentifier: null,
-    assetBrand: null,
-    assetModel: null,
-    assetSerialNumber: null,
-    quotationReferenceNumber: null,
-    purchaseOrderReferenceNumber: null,
-    invoiceReferenceNumber: null,
     serviceTypeCode: null,
     customerId: null,
     operationalStatus: null,
@@ -112,18 +94,7 @@ export function getCustomerServiceRecordsAppliedFilterCount(
   const hasPeriod = getActiveDateFields(filters).length > 0;
 
   return [
-    ...[
-      filters.serviceNumberDisplay,
-      filters.customerUserId,
-      filters.assetName,
-      filters.assetIdentifier,
-      filters.assetBrand,
-      filters.assetModel,
-      filters.assetSerialNumber,
-      filters.quotationReferenceNumber,
-      filters.purchaseOrderReferenceNumber,
-      filters.invoiceReferenceNumber,
-    ].map(Boolean),
+    Boolean(filters.customerUserId),
     filters.serviceTypeCode !== null,
     filters.customerId !== null,
     filters.operationalStatus !== null,
@@ -151,16 +122,7 @@ export function toCustomerServiceRecordsFilterDialogValue(
     : { fieldId: null, from: null, to: null };
 
   return {
-    serviceNumberDisplay: filters.serviceNumberDisplay,
     customerUserId: filters.customerUserId,
-    assetName: filters.assetName,
-    assetIdentifier: filters.assetIdentifier,
-    assetBrand: filters.assetBrand,
-    assetModel: filters.assetModel,
-    assetSerialNumber: filters.assetSerialNumber,
-    quotationReferenceNumber: filters.quotationReferenceNumber,
-    purchaseOrderReferenceNumber: filters.purchaseOrderReferenceNumber,
-    invoiceReferenceNumber: filters.invoiceReferenceNumber,
     serviceTypeCode: filters.serviceTypeCode,
     customerId: filters.customerId,
     operationalStatus: filters.operationalStatus,
@@ -179,16 +141,7 @@ export function cloneCustomerServiceRecordsFilterDialogValue(
 
 export function createEmptyCustomerServiceRecordsFilterDialogValue(): CustomerServiceRecordsFilterDialogValue {
   return {
-    serviceNumberDisplay: null,
     customerUserId: null,
-    assetName: null,
-    assetIdentifier: null,
-    assetBrand: null,
-    assetModel: null,
-    assetSerialNumber: null,
-    quotationReferenceNumber: null,
-    purchaseOrderReferenceNumber: null,
-    invoiceReferenceNumber: null,
     serviceTypeCode: null,
     customerId: null,
     operationalStatus: null,
@@ -205,16 +158,7 @@ export function toCustomerServiceRecordsListFilters(
 ): CustomerServiceRecordsListFilters {
   const next: CustomerServiceRecordsListFilters = {
     ...currentFilters,
-    serviceNumberDisplay: value.serviceNumberDisplay?.trim() || null,
     customerUserId: value.customerUserId,
-    assetName: value.assetName?.trim() || null,
-    assetIdentifier: value.assetIdentifier?.trim() || null,
-    assetBrand: value.assetBrand?.trim() || null,
-    assetModel: value.assetModel?.trim() || null,
-    assetSerialNumber: value.assetSerialNumber?.trim() || null,
-    quotationReferenceNumber: value.quotationReferenceNumber?.trim() || null,
-    purchaseOrderReferenceNumber: value.purchaseOrderReferenceNumber?.trim() || null,
-    invoiceReferenceNumber: value.invoiceReferenceNumber?.trim() || null,
     serviceTypeCode: value.serviceTypeCode,
     customerId: value.customerId,
     operationalStatus: value.operationalStatus,
@@ -244,16 +188,7 @@ export function hasCustomerServiceRecordsFilterCriteria(
   value: CustomerServiceRecordsFilterDialogValue
 ) {
   return Boolean(
-    value.serviceNumberDisplay ||
-      value.customerUserId ||
-      value.assetName ||
-      value.assetIdentifier ||
-      value.assetBrand ||
-      value.assetModel ||
-      value.assetSerialNumber ||
-      value.quotationReferenceNumber ||
-      value.purchaseOrderReferenceNumber ||
-      value.invoiceReferenceNumber ||
+    value.customerUserId ||
       value.serviceTypeCode ||
       value.customerId ||
       value.operationalStatus ||

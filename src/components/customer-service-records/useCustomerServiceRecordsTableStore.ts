@@ -57,16 +57,7 @@ const DEFAULT_VISIBLE_COLUMNS = [
 ];
 
 const EMPTY_FILTERS: CustomerServiceRecordsListFilters = {
-  serviceNumberDisplay: null,
   customerUserId: null,
-  assetName: null,
-  assetIdentifier: null,
-  assetBrand: null,
-  assetModel: null,
-  assetSerialNumber: null,
-  quotationReferenceNumber: null,
-  purchaseOrderReferenceNumber: null,
-  invoiceReferenceNumber: null,
   operationalStatus: null,
   billingStatus: null,
   serviceTypeCode: null,

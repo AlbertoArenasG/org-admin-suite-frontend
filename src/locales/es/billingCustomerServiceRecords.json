@@ -57,18 +57,6 @@
       "serviceTypePlaceholder": "Todos los tipos de servicio",
       "searchOptions": "Buscar opciones..."
     },
-    "recordFields": {
-      "title": "Datos del registro",
-      "serviceNumberDisplay": "Folio",
-      "assetName": "Equipo",
-      "assetIdentifier": "ID de equipo",
-      "assetBrand": "Marca",
-      "assetModel": "Modelo",
-      "assetSerialNumber": "Serie",
-      "quotationReferenceNumber": "Cotización",
-      "purchaseOrderReferenceNumber": "Orden de compra",
-      "invoiceReferenceNumber": "Factura"
-    },
     "period": {
       "title": "Período",
       "description": "Aplica un solo rango a uno de los campos de fecha disponibles.",

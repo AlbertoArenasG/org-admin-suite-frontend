@@ -99,19 +99,7 @@
         "legacyNotice": "Este enlace conserva varios períodos heredados. Selecciona un período para reemplazarlos o limpia los filtros."
       },
       "contact": "Contacto",
-      "contactPlaceholder": "Todos los contactos",
-      "recordFields": {
-        "title": "Datos del registro",
-        "serviceNumberDisplay": "Folio",
-        "assetName": "Equipo",
-        "assetIdentifier": "ID de equipo",
-        "assetBrand": "Marca",
-        "assetModel": "Modelo",
-        "assetSerialNumber": "Serie",
-        "quotationReferenceNumber": "Cotización",
-        "purchaseOrderReferenceNumber": "Orden de compra",
-        "invoiceReferenceNumber": "Factura"
-      }
+      "contactPlaceholder": "Todos los contactos"
     },
     "deliveredToProviderAt": "Salida real al proveedor",
     "returnedFromProviderAt": "Retorno real del proveedor",
