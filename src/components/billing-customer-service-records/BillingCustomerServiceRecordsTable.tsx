@@ -7,6 +7,8 @@ import { Skeleton } from '@/components/ui/skeleton';
 import type { BillingCustomerServiceRecordRow } from '@/features/billing-customer-service-records';
 import { useTranslationHydrated } from '@/hooks/useTranslationHydrated';
 import { BillingCustomerServiceRecordsFilterDialog } from './BillingCustomerServiceRecordsFilterDialog';
+import { CustomerServiceRecordReportDownload } from '@/components/customer-service-record-reports/CustomerServiceRecordReportDownload';
+import { buildBillingCustomerServiceRecordsExportQuery } from '@/utils/billingCustomerServiceRecordsQuery';
 import { createBillingCustomerServiceRecordsColumns } from './billingCustomerServiceRecordsColumns';
 import type { BillingCustomerServiceRecordsListController } from './useBillingCustomerServiceRecordsListController';
 
@@ -105,26 +107,43 @@ export function BillingCustomerServiceRecordsTable({ controller, rowActions }: P
           ariaLabel: t('filters.searchPlaceholder'),
         },
         trailing: (
-          <BillingCustomerServiceRecordsFilterDialog
-            filters={filters}
-            billingStatuses={options}
-            serviceTypes={serviceTypeOptions}
-            customers={customerOptions}
-            customerUsers={relatedUserOptions.users.map((user) => ({
-              value: user.id,
-              label: user.fullName,
-            }))}
-            customerUsersCustomerId={relatedUserOptions.customerId}
-            customerUsersLoading={relatedUserOptions.status === 'loading'}
-            onCustomerChange={loadCustomerUsers}
-            onRetryBillingStatuses={refetchOptions}
-            onRetryServiceTypes={refetchServiceTypes}
-            onRetryCustomers={refetchCustomers}
-            onChange={(next) => {
-              setFilters(next);
-              setPage(1);
-            }}
-          />
+          <>
+            <BillingCustomerServiceRecordsFilterDialog
+              filters={filters}
+              billingStatuses={options}
+              serviceTypes={serviceTypeOptions}
+              customers={customerOptions}
+              customerUsers={relatedUserOptions.users.map((user) => ({
+                value: user.id,
+                label: user.fullName,
+              }))}
+              customerUsersCustomerId={relatedUserOptions.customerId}
+              customerUsersLoading={relatedUserOptions.status === 'loading'}
+              onCustomerChange={loadCustomerUsers}
+              onRetryBillingStatuses={refetchOptions}
+              onRetryServiceTypes={refetchServiceTypes}
+              onRetryCustomers={refetchCustomers}
+              onChange={(next) => {
+                setFilters(next);
+                setPage(1);
+              }}
+            />
+            <CustomerServiceRecordReportDownload
+              scope="billing"
+              filters={buildBillingCustomerServiceRecordsExportQuery({
+                search: appliedSearch,
+                filters,
+              })}
+              labels={{
+                trigger: t('reports.trigger'),
+                loading: t('reports.loading'),
+                services: t('reports.services'),
+                receivables: t('reports.receivables'),
+                error: t('reports.error'),
+                success: t('reports.success'),
+              }}
+            />
+          </>
         ),
       }}
       settings={{ columnVisibility: { visibleColumnIds, onChange: setVisibleColumnIds } }}

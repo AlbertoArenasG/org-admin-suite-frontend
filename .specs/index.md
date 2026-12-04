@@ -1,11 +1,13 @@
 # Frontend Specs Index
 
+- [customer-service-record-xlsx-reports-frontend](./2026/2026-12/2026-12-03_2008_customer-service-record-xlsx-reports-frontend/00-definition.md) - Completada; validación manual confirmada por el usuario
+
 - [customer-service-record-list-filters-frontend](./2026/2026-12/2026-12-02_2300_customer-service-record-list-filters-frontend/00-definition.md) - Completada; validación manual confirmada por el usuario
 
 - [client-access-five-views](./2026/2026-11/2026-11-24_1732_client_access_five_views/00-definition.md) - Completada
 
 - [service-package-record-conversion-frontend](./2026/2026-11/2026-11-11_2044_service-package-record-conversion-frontend/00-definition.md) - completada
-- [customer-service-record-billing-lifecycle-frontend](./2026/2026-11/2026-11-05_1442_customer-service-record-billing-lifecycle-frontend/00-definition.md) - in_progress; código implementado; validación manual del usuario pendiente
+- [customer-service-record-billing-lifecycle-frontend](./2026/2026-11/2026-11-05_1442_customer-service-record-billing-lifecycle-frontend/00-definition.md) - Completada; validación manual confirmada por el usuario
 - [customer-service-record-roadmap](./2026/2026-10/2026-10-27_1352_customer-service-record-roadmap/00-definition.md) - completed; cinco vistas en Next Dashboard aceptadas para cierre por el usuario; mejoras visuales posteriores fuera de la spec
 - [customer-service-record-billing-frontend](./2026/2026-10/2026-10-24_1900_customer-service-record-billing-frontend/00-definition.md) - completed; administración y facturación de registros de servicio validadas en Next Dashboard
 - [service-package-zip-upload-backoffice](./2026/2026-10/2026-10-17_1703_service-package-zip-upload-backoffice/00-definition.md) - completed; carga ZIP desde Next Dashboard validada

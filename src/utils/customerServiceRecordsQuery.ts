@@ -186,3 +186,19 @@ export function buildCustomerServiceRecordsQuery(value: {
 
   return params;
 }
+
+export function buildCustomerServiceRecordsExportQuery(value: {
+  search: string;
+  filters: CustomerServiceRecordsListFilters;
+}) {
+  const params = buildCustomerServiceRecordsQuery({
+    ...value,
+    page: 1,
+    limit: 10,
+    sorting: null,
+  });
+  params.delete('page');
+  params.delete('limit');
+  params.delete('sort_strategy');
+  return params;
+}

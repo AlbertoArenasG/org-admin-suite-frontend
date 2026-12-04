@@ -1,4 +1,12 @@
 {
+  "reports": {
+    "trigger": "Download report",
+    "loading": "Preparing Excel...",
+    "services": "Services (.xlsx)",
+    "receivables": "Accounts receivable (.xlsx)",
+    "success": "Report downloaded",
+    "error": "Could not download the report"
+  },
   "list": {
     "loading": "Loading records for billing...",
     "emptyTitle": "No billing records yet",

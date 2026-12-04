@@ -1,4 +1,12 @@
 {
+  "reports": {
+    "trigger": "Descargar reporte",
+    "loading": "Preparando Excel...",
+    "services": "Servicios (.xlsx)",
+    "receivables": "Cuentas por cobrar (.xlsx)",
+    "success": "Reporte descargado",
+    "error": "No se pudo descargar el reporte"
+  },
   "list": {
     "loading": "Cargando registros para facturación...",
     "emptyTitle": "No hay registros para facturación",

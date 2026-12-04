@@ -60,6 +60,11 @@ export interface JsonRequestOptions extends Omit<RequestInit, 'body'> {
   skipAuthRedirect?: boolean;
 }
 
+export interface BinaryRequestOptions extends RequestInit {
+  token?: string | null;
+  skipAuthRedirect?: boolean;
+}
+
 const DEFAULT_LANGUAGE = 'es';
 
 function resolveLanguage(): string {
@@ -170,4 +175,43 @@ export async function jsonRequest<TResponse, TMeta = unknown>(
   }
 
   throw new ApiError(response.statusText || 'Unexpected API error', status);
+}
+
+export async function binaryRequest(
+  path: string,
+  { headers, token, skipAuthRedirect, ...init }: BinaryRequestOptions = {}
+): Promise<{ blob: Blob; contentDisposition: string | null }> {
+  const response = await fetch(`${API_BASE_URL}${path}`, {
+    ...init,
+    headers: buildHeaders(headers, false, token),
+  });
+
+  if (response.status === 401 && token && !skipAuthRedirect) {
+    invalidateAuthSessionIfCurrent(token);
+  }
+
+  if (!response.ok) {
+    let failure: ApiFailureResponse | null = null;
+    if (response.headers.get('Content-Type')?.includes('application/json')) {
+      try {
+        failure = (await response.json()) as ApiFailureResponse;
+      } catch {
+        // Keep the HTTP status when an upstream error response is not parseable.
+      }
+    }
+    if (failure && failure.success === false) {
+      throw new ApiError(
+        failure.error_details.message,
+        failure.status_code || response.status,
+        failure.error_details.error_code,
+        failure.error_details.validation_errors
+      );
+    }
+    throw new ApiError(response.statusText || `HTTP ${response.status}`, response.status);
+  }
+
+  return {
+    blob: await response.blob(),
+    contentDisposition: response.headers.get('Content-Disposition'),
+  };
 }

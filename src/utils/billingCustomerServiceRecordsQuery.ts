@@ -141,6 +141,15 @@ export function buildBillingCustomerServiceRecordsQuery(value: BillingCustomerSe
   return params;
 }
 
+export function buildBillingCustomerServiceRecordsExportQuery(
+  value: Pick<BillingCustomerServiceRecordsQuery, 'search' | 'filters'>
+) {
+  const params = buildBillingCustomerServiceRecordsQuery({ ...value, page: 1, limit: 10 });
+  params.delete('page');
+  params.delete('limit');
+  return params;
+}
+
 export function clearBillingDateFilters(filters: BillingCustomerServiceRecordsListFilters) {
   const next = { ...filters };
   for (const key of serviceDateKeys) next[key] = null;

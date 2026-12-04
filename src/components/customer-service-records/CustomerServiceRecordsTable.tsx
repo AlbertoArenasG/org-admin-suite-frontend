@@ -4,10 +4,14 @@ import { useMemo } from 'react';
 import type { ReactNode } from 'react';
 
 import { DataTable, type DataTableRowActions } from '@/components/data-table';
+import { CustomerServiceRecordReportDownload } from '@/components/customer-service-record-reports/CustomerServiceRecordReportDownload';
 import { Skeleton } from '@/components/ui/skeleton';
 import type { CustomerServiceRecordListItem } from '@/features/customer-service-records';
 import { useTranslationHydrated } from '@/hooks/useTranslationHydrated';
-import type { CustomerServiceRecordsTableSorting } from '@/utils/customerServiceRecordsQuery';
+import {
+  buildCustomerServiceRecordsExportQuery,
+  type CustomerServiceRecordsTableSorting,
+} from '@/utils/customerServiceRecordsQuery';
 import { CustomerServiceRecordsFilterDialog } from './CustomerServiceRecordsFilterDialog';
 import {
   CustomerServiceRecordsObservationsDetail,
@@ -162,34 +166,48 @@ export function CustomerServiceRecordsTable({
           ariaLabel: t('filters.searchPlaceholder'),
         },
         trailing: (
-          <CustomerServiceRecordsFilterDialog
-            filters={filters}
-            serviceTypes={options.serviceTypes}
-            customers={customerOptions.items.map((item) => ({
-              value: item.id,
-              label: item.companyName,
-            }))}
-            customerUsers={relatedUserOptions.users.map((user) => ({
-              value: user.id,
-              label: user.fullName,
-            }))}
-            customerUsersCustomerId={relatedUserOptions.customerId}
-            customerUsersLoading={relatedUserOptions.status === 'loading'}
-            onCustomerChange={loadCustomerUsers}
-            providers={options.providers}
-            billingStatuses={billingStatusOptions.items}
-            billingStatusOptionsError={billingStatusOptions.error}
-            onRetryBillingStatusOptions={refetchBillingStatusOptions}
-            loadingOptions={
-              options.status === 'loading' ||
-              customerOptions.status === 'loading' ||
-              billingStatusOptions.status === 'loading'
-            }
-            onFiltersChange={(nextFilters) => {
-              setFilters(nextFilters);
-              setPage(1);
-            }}
-          />
+          <>
+            <CustomerServiceRecordsFilterDialog
+              filters={filters}
+              serviceTypes={options.serviceTypes}
+              customers={customerOptions.items.map((item) => ({
+                value: item.id,
+                label: item.companyName,
+              }))}
+              customerUsers={relatedUserOptions.users.map((user) => ({
+                value: user.id,
+                label: user.fullName,
+              }))}
+              customerUsersCustomerId={relatedUserOptions.customerId}
+              customerUsersLoading={relatedUserOptions.status === 'loading'}
+              onCustomerChange={loadCustomerUsers}
+              providers={options.providers}
+              billingStatuses={billingStatusOptions.items}
+              billingStatusOptionsError={billingStatusOptions.error}
+              onRetryBillingStatusOptions={refetchBillingStatusOptions}
+              loadingOptions={
+                options.status === 'loading' ||
+                customerOptions.status === 'loading' ||
+                billingStatusOptions.status === 'loading'
+              }
+              onFiltersChange={(nextFilters) => {
+                setFilters(nextFilters);
+                setPage(1);
+              }}
+            />
+            <CustomerServiceRecordReportDownload
+              scope="administration"
+              filters={buildCustomerServiceRecordsExportQuery({ search: appliedSearch, filters })}
+              labels={{
+                trigger: t('reports.trigger'),
+                loading: t('reports.loading'),
+                services: t('reports.services'),
+                receivables: t('reports.receivables'),
+                error: t('reports.error'),
+                success: t('reports.success'),
+              }}
+            />
+          </>
         ),
         primaryActions,
       }}
