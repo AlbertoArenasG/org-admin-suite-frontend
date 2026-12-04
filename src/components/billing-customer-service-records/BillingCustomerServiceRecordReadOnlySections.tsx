@@ -152,6 +152,35 @@ export function BillingCustomerServiceRecordReadOnlySections({ record }: Props) 
           </div>
         </ResourceFormSection>
       </ReadFrame>
+      {record.provider ? (
+        <ReadFrame id="provider" title={t('detail.provider.title')}>
+          <ResourceFormSection surface="bare">
+            <div className="grid gap-4 sm:grid-cols-2">
+              <ReadField label={t('detail.provider.name')} value={record.provider.name} />
+              <ReadField
+                label={t('detail.provider.workOrderReference')}
+                value={record.provider.workOrderReference}
+              />
+              <ReadField
+                label={t('detail.provider.deliveredAt')}
+                value={formatDate(record.provider.deliveredToProviderAt, i18n.language)}
+              />
+              <ReadField
+                label={t('detail.provider.estimatedReturnAt')}
+                value={formatDate(record.provider.estimatedReturnAt, i18n.language)}
+              />
+              <ReadField
+                label={t('detail.provider.returnedAt')}
+                value={formatDate(record.provider.returnedFromProviderAt, i18n.language)}
+              />
+              <ReadField
+                label={t('detail.provider.status')}
+                value={record.provider.statusMaterialization?.name}
+              />
+            </div>
+          </ResourceFormSection>
+        </ReadFrame>
+      ) : null}
       <ReadFrame id="equipment" title={t('detail.equipment.title')}>
         {asset ? (
           <>

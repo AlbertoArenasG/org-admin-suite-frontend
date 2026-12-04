@@ -24,9 +24,13 @@ type BillingCustomerServiceRecordsTableState = BillingCustomerServiceRecordsQuer
 const DEFAULT_VISIBLE_COLUMNS = [
   'serviceNumber',
   'serviceAndAssets',
+  'operationalStatus',
   'billingStatus',
   'invoiceStatus',
+  'deliveredToCustomerAt',
+  'issuedAt',
   'estimatedPaymentAt',
+  'paidAt',
   'customer',
 ];
 

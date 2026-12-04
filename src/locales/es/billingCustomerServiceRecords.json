@@ -23,7 +23,12 @@
       "serviceType": "Tipo de servicio",
       "billingStatus": "Facturación",
       "invoiceStatus": "Factura",
-      "estimatedPaymentAt": "Pago estimado"
+      "operationalStatus": "Servicio",
+      "requestedAt": "Solicitud",
+      "deliveredToCustomerAt": "Entrega al cliente",
+      "issuedAt": "Emisión",
+      "estimatedPaymentAt": "Pago estimado",
+      "paidAt": "Pago real"
     },
     "noEquipment": "Sin equipo",
     "loadingResults": "Cargando resultados de facturación",
@@ -123,6 +128,15 @@
       "receivedAt": "Recibido",
       "estimatedAt": "Entrega estimada",
       "deliveredAt": "Entregado al cliente"
+    },
+    "provider": {
+      "title": "Proveedor y retorno",
+      "name": "Proveedor",
+      "workOrderReference": "Orden de trabajo",
+      "deliveredAt": "Salida al proveedor",
+      "estimatedReturnAt": "Retorno estimado",
+      "returnedAt": "Retorno real",
+      "status": "Estado con proveedor"
     },
     "equipment": {
       "title": "Equipo"

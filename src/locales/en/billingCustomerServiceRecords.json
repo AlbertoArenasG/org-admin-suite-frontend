@@ -23,7 +23,12 @@
       "serviceType": "Service type",
       "billingStatus": "Billing",
       "invoiceStatus": "Invoice",
-      "estimatedPaymentAt": "Estimated payment"
+      "operationalStatus": "Service",
+      "requestedAt": "Requested",
+      "deliveredToCustomerAt": "Customer delivery",
+      "issuedAt": "Issued",
+      "estimatedPaymentAt": "Estimated payment",
+      "paidAt": "Paid"
     },
     "noEquipment": "No equipment",
     "loadingResults": "Loading billing results",
@@ -123,6 +128,15 @@
       "receivedAt": "Received",
       "estimatedAt": "Estimated delivery",
       "deliveredAt": "Delivered to customer"
+    },
+    "provider": {
+      "title": "Provider and return",
+      "name": "Provider",
+      "workOrderReference": "Work order",
+      "deliveredAt": "Sent to provider",
+      "estimatedReturnAt": "Estimated return",
+      "returnedAt": "Actual return",
+      "status": "Provider status"
     },
     "equipment": {
       "title": "Equipment"

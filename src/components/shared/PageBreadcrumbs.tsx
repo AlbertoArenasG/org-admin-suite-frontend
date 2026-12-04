@@ -48,6 +48,8 @@ function getBreadcrumbClassNames(tone: NonNullable<PageBreadcrumbsProps['tone']>
       rootLink:
         'dashboard-workspace-breadcrumb-control inline-flex size-8 items-center justify-center rounded-md text-[var(--workspace-chrome-breadcrumb-foreground)] hover:bg-[var(--workspace-chrome-breadcrumb-hover-surface)] hover:text-[var(--workspace-chrome-breadcrumb-hover-foreground)]',
       link: 'dashboard-workspace-breadcrumb-control inline-flex items-center rounded-md px-1 py-1 text-[13px] font-medium text-[var(--workspace-chrome-breadcrumb-foreground)] hover:text-[var(--workspace-chrome-breadcrumb-hover-foreground)]',
+      intermediate:
+        'px-1 py-1 text-[13px] font-medium text-[var(--workspace-chrome-breadcrumb-foreground)]',
       current:
         'relative px-1 py-1 text-[13px] font-semibold text-[var(--workspace-chrome-breadcrumb-current-foreground)] after:absolute after:-bottom-0.5 after:right-1 after:left-1 after:h-0.5 after:rounded-full after:bg-[var(--workspace-chrome-breadcrumb-current-indicator)]',
       trigger:
@@ -59,6 +61,7 @@ function getBreadcrumbClassNames(tone: NonNullable<PageBreadcrumbsProps['tone']>
   return {
     rootLink: rootLinkClassName,
     link: linkClassName,
+    intermediate: 'px-1 py-1 text-[13px] font-medium text-muted-foreground',
     current: currentPageClassName,
     trigger:
       'flex size-8 items-center justify-center rounded-md text-muted-foreground outline-hidden transition-colors hover:bg-[var(--secondary-50)] hover:text-[var(--secondary-700)] focus-visible:ring-2 focus-visible:ring-[var(--secondary-600)]',
@@ -286,6 +289,8 @@ export function PageBreadcrumbs({
                         {segment.label}
                       </Link>
                     </BreadcrumbLink>
+                  ) : !isLast ? (
+                    <span className={breadcrumbClassNames.intermediate}>{segment.label}</span>
                   ) : (
                     <BreadcrumbPage
                       className={cn(
