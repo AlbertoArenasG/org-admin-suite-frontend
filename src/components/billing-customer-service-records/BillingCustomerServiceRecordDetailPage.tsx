@@ -77,7 +77,7 @@ export function BillingCustomerServiceRecordDetailPage() {
     { id: 'billing-archives', label: t('archives.title') },
     { id: 'billing-comments', label: t('comments.title') },
     { id: 'customer-delivery', label: t('detail.customerDelivery.title') },
-    ...(record?.provider ? [{ id: 'provider', label: t('detail.provider.title') }] : []),
+    { id: 'provider', label: t('detail.provider.title') },
     { id: 'equipment', label: t('detail.equipment.title') },
     { id: 'documents', label: t('detail.documents.title') },
   ];

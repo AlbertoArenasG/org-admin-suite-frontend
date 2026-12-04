@@ -132,6 +132,7 @@
     "provider": {
       "title": "Provider and return",
       "name": "Provider",
+      "none": "This service does not require a provider.",
       "workOrderReference": "Work order",
       "deliveredAt": "Sent to provider",
       "estimatedReturnAt": "Estimated return",

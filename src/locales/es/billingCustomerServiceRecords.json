@@ -132,6 +132,7 @@
     "provider": {
       "title": "Proveedor y retorno",
       "name": "Proveedor",
+      "none": "Este servicio no requiere proveedor.",
       "workOrderReference": "Orden de trabajo",
       "deliveredAt": "Salida al proveedor",
       "estimatedReturnAt": "Retorno estimado",

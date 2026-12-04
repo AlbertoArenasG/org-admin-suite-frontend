@@ -152,9 +152,9 @@ export function BillingCustomerServiceRecordReadOnlySections({ record }: Props) 
           </div>
         </ResourceFormSection>
       </ReadFrame>
-      {record.provider ? (
-        <ReadFrame id="provider" title={t('detail.provider.title')}>
-          <ResourceFormSection surface="bare">
+      <ReadFrame id="provider" title={t('detail.provider.title')}>
+        <ResourceFormSection surface="bare">
+          {record.provider ? (
             <div className="grid gap-4 sm:grid-cols-2">
               <ReadField label={t('detail.provider.name')} value={record.provider.name} />
               <ReadField
@@ -178,9 +178,11 @@ export function BillingCustomerServiceRecordReadOnlySections({ record }: Props) 
                 value={record.provider.statusMaterialization?.name}
               />
             </div>
-          </ResourceFormSection>
-        </ReadFrame>
-      ) : null}
+          ) : (
+            <FormReadValue>{t('detail.provider.none')}</FormReadValue>
+          )}
+        </ResourceFormSection>
+      </ReadFrame>
       <ReadFrame id="equipment" title={t('detail.equipment.title')}>
         {asset ? (
           <>
