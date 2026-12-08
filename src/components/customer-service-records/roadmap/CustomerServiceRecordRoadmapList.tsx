@@ -19,6 +19,7 @@ import { DashboardContentReveal } from '@/components/dashboard-shell';
 import { useTranslationHydrated } from '@/hooks/useTranslationHydrated';
 import { useCustomerServiceRecordsListController } from '../useCustomerServiceRecordsListController';
 import type { CustomerServiceRecordListItem } from '@/features/customer-service-records';
+import { CustomerServiceRecordKanbanCardContent } from './CustomerServiceRecordKanbanCardContent';
 
 const STATUS_CODES = ['PENDING', 'IN_PROGRESS', 'COMPLETED', 'CANCELLED'] as const;
 
@@ -123,12 +124,26 @@ export function CustomerServiceRecordRoadmapList({ mode }: { mode: 'list' | 'kan
                             href={href(item.row)}
                             className="block rounded focus-visible:outline-2 focus-visible:outline-primary"
                           >
-                            <strong>{item.name}</strong>
-                            <p className="mt-1 text-muted-foreground">{item.row.customer.name}</p>
-                            <p>
-                              {item.row.assets.map((asset) => asset.name).join(', ') ||
-                                item.row.serviceType.name}
-                            </p>
+                            <CustomerServiceRecordKanbanCardContent
+                              serviceNumber={item.name}
+                              customerName={item.row.customer.name}
+                              serviceType={item.row.serviceType.name}
+                              assets={item.row.assets}
+                              estimatedDeliveryAt={item.row.customerDelivery.estimatedDeliveryAt}
+                              deliveredToCustomerAt={
+                                item.row.customerDelivery.deliveredToCustomerAt
+                              }
+                              labels={{
+                                equipment: t('form.labels.assetName'),
+                                identifier: t('form.labels.identifier'),
+                                brand: t('form.labels.brand'),
+                                model: t('form.labels.model'),
+                                serialNumber: t('form.labels.serialNumber'),
+                                observations: t('form.labels.assetObservations'),
+                                estimatedDelivery: t('roadmap.delivery'),
+                                actualDelivery: t('form.labels.deliveredToCustomerAt'),
+                              }}
+                            />
                           </Link>
                         </KanbanCard>
                       )}

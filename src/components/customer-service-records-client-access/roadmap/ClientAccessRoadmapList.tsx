@@ -17,6 +17,7 @@ import {
 import { DashboardContentReveal } from '@/components/dashboard-shell';
 import { Button } from '@/components/ui/button';
 import { useTranslationHydrated } from '@/hooks/useTranslationHydrated';
+import { CustomerServiceRecordKanbanCardContent } from '@/components/customer-service-records/roadmap/CustomerServiceRecordKanbanCardContent';
 import type {
   ClientAccessCustomerServiceRecord,
   ClientAccessCustomerServiceRecordsState,
@@ -134,12 +135,26 @@ export function ClientAccessRoadmapList({
                             href={href(item.row)}
                             className="block rounded focus-visible:outline-2 focus-visible:outline-primary"
                           >
-                            <strong>{item.name}</strong>
-                            <p className="mt-1 text-muted-foreground">{item.row.customer.name}</p>
-                            <p>
-                              {item.row.assets.map((asset) => asset.name).join(', ') ||
-                                item.row.serviceType.name}
-                            </p>
+                            <CustomerServiceRecordKanbanCardContent
+                              serviceNumber={item.name}
+                              customerName={item.row.customer.name}
+                              serviceType={item.row.serviceType.name}
+                              assets={item.row.assets}
+                              estimatedDeliveryAt={item.row.customerDelivery.estimatedDeliveryAt}
+                              deliveredToCustomerAt={
+                                item.row.customerDelivery.deliveredToCustomerAt
+                              }
+                              labels={{
+                                equipment: t('detail.fields.assetName'),
+                                identifier: t('detail.fields.identifier'),
+                                brand: t('detail.fields.brand'),
+                                model: t('detail.fields.model'),
+                                serialNumber: t('detail.fields.serialNumber'),
+                                observations: t('detail.fields.assetObservations'),
+                                estimatedDelivery: t('roadmap.delivery'),
+                                actualDelivery: t('detail.fields.deliveredToCustomerAt'),
+                              }}
+                            />
                           </Link>
                         </KanbanCard>
                       )}
