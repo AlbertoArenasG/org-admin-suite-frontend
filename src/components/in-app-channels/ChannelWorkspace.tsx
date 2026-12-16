@@ -40,8 +40,11 @@ import {
 } from '@/features/in-app-channels/inAppChannelsThunks';
 import { clearChannelWindow } from '@/features/in-app-channels/inAppChannelsSlice';
 import type { InAppEntry } from '@/features/in-app-channels/types';
+import { BadgeCell } from '@/components/data-table/cells/BadgeCell';
 import { ChannelFormDialog } from './ChannelFormDialog';
 import { showToast } from '@/components/toast';
+import ReactMarkdown from 'react-markdown';
+import styles from './ChannelWorkspace.module.css';
 
 export function ChannelWorkspace({ channelId }: { channelId?: string }) {
   const { t, i18n } = useTranslation('inAppChannels');
@@ -63,6 +66,8 @@ export function ChannelWorkspace({ channelId }: { channelId?: string }) {
   const viewportRef = useRef<HTMLDivElement>(null);
   const previousHeightRef = useRef<number | null>(null);
   const initialScrollRef = useRef<string | null>(null);
+  const highlightTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const [highlightedEntryId, setHighlightedEntryId] = useState<string | null>(null);
   const [editOpen, setEditOpen] = useState(false);
   const [pendingAction, setPendingAction] = useState<'archive' | 'reactivate' | 'delete' | null>(
     null
@@ -82,10 +87,21 @@ export function ChannelWorkspace({ channelId }: { channelId?: string }) {
 
   useEffect(() => {
     if (!channelId) return;
+    previousHeightRef.current = null;
+    initialScrollRef.current = null;
+    if (highlightTimerRef.current) clearTimeout(highlightTimerRef.current);
+    setHighlightedEntryId(null);
     dispatch(clearChannelWindow(channelId));
     const request = dispatch(loadEntryWindow({ channelId, anchor: anchor ?? undefined }));
     return () => request.abort();
   }, [channelId, anchor, dispatch]);
+
+  useEffect(
+    () => () => {
+      if (highlightTimerRef.current) clearTimeout(highlightTimerRef.current);
+    },
+    []
+  );
 
   useEffect(() => {
     if (
@@ -108,12 +124,23 @@ export function ChannelWorkspace({ channelId }: { channelId?: string }) {
       viewport.scrollTop += viewport.scrollHeight - previousHeightRef.current;
       previousHeightRef.current = null;
     } else if (initialScrollRef.current !== `${channelId}:${anchor ?? ''}`) {
-      initialScrollRef.current = `${channelId}:${anchor ?? ''}`;
+      if (anchor && window.target_entry_id !== anchor) return;
       const target = anchor ? document.getElementById(`channel-entry-${anchor}`) : null;
       if (target) {
-        target.scrollIntoView({ block: 'center' });
+        const targetTop =
+          target.getBoundingClientRect().top -
+          viewport.getBoundingClientRect().top +
+          viewport.scrollTop;
+        viewport.scrollTop = targetTop - (viewport.clientHeight - target.clientHeight) / 2;
         target.focus({ preventScroll: true });
-      } else viewport.scrollTop = viewport.scrollHeight;
+        setHighlightedEntryId(anchor);
+        if (highlightTimerRef.current) clearTimeout(highlightTimerRef.current);
+        highlightTimerRef.current = setTimeout(() => setHighlightedEntryId(null), 3600);
+      } else if (!anchor) {
+        viewport.scrollTop = viewport.scrollHeight;
+        setHighlightedEntryId(null);
+      } else return;
+      initialScrollRef.current = `${channelId}:${anchor ?? ''}`;
     }
   }, [channelId, anchor, window]);
 
@@ -301,7 +328,7 @@ export function ChannelWorkspace({ channelId }: { channelId?: string }) {
                     <EntryCard
                       key={entry.id}
                       entry={entry}
-                      selected={entry.id === anchor}
+                      selected={entry.id === highlightedEntryId}
                       locale={locale}
                       sourceBase={
                         hasPermission('CUSTOMER_SERVICE_RECORDS', 'READ')
@@ -400,11 +427,12 @@ function EntryCard({
     sourceBase && origin?.type === 'CUSTOMER_SERVICE_RECORD' && origin.id
       ? `${sourceBase}/${encodeURIComponent(origin.id)}`
       : null;
+  const followUpStatus = getFollowUpStatus(entry.metadata);
   return (
     <article
       id={`channel-entry-${entry.id}`}
       tabIndex={-1}
-      className={`scroll-mt-24 rounded-2xl border p-4 shadow-sm transition-colors sm:p-5 ${selected ? 'border-[var(--ring)] bg-[var(--control-hover-surface)]' : 'border-[var(--module-surface-border)] bg-[var(--module-surface)]'}`}
+      className={`scroll-mt-24 rounded-2xl border p-4 shadow-sm transition-colors sm:p-5 ${selected ? styles.targetedEntry : 'border-[var(--module-surface-border)] bg-[var(--module-surface)]'}`}
     >
       <div className="mb-3 flex flex-wrap items-center justify-between gap-2 text-xs text-muted-foreground">
         <span className="font-medium">
@@ -418,13 +446,36 @@ function EntryCard({
           )}
         </time>
       </div>
+      {followUpStatus ? (
+        <div className="mb-3">
+          <BadgeCell
+            label={followUpStatus.label}
+            color={followUpStatus.colorHex}
+            variant="subtle"
+          />
+        </div>
+      ) : null}
       <p className="whitespace-pre-wrap break-words text-sm leading-6 text-foreground">
         {entry.content}
       </p>
       {entry.formatted_content ? (
-        <p className="mt-3 whitespace-pre-wrap break-words border-t border-[var(--module-surface-border)] pt-3 text-sm leading-6 text-muted-foreground">
-          {entry.formatted_content}
-        </p>
+        <div className="mt-3 space-y-2 break-words border-t border-[var(--module-surface-border)] pt-3 text-sm leading-6 text-muted-foreground">
+          <ReactMarkdown
+            components={{
+              p: ({ children }) => <p>{children}</p>,
+              strong: ({ children }) => (
+                <strong className="font-semibold text-foreground">{children}</strong>
+              ),
+              code: ({ children }) => (
+                <code className="rounded bg-[var(--control-hover-surface)] px-1.5 py-0.5 font-mono text-xs font-semibold text-foreground">
+                  {children}
+                </code>
+              ),
+            }}
+          >
+            {entry.formatted_content}
+          </ReactMarkdown>
+        </div>
       ) : null}
       {sourceHref ? (
         <Link
@@ -436,4 +487,18 @@ function EntryCard({
       ) : null}
     </article>
   );
+}
+
+function getFollowUpStatus(metadata: Record<string, unknown> | null) {
+  const value = metadata?.follow_up_status;
+  if (!value || typeof value !== 'object') return null;
+  const status = value as Record<string, unknown>;
+  if (typeof status.label !== 'string' || !status.label.trim()) return null;
+  return {
+    label: status.label,
+    colorHex:
+      typeof status.color_hex === 'string' && /^#[\da-fA-F]{6}$/.test(status.color_hex)
+        ? status.color_hex
+        : null,
+  };
 }
