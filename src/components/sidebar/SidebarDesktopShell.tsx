@@ -23,6 +23,7 @@ export function SidebarDesktopShell({
   onSelectGroup,
   user,
   logoAlt,
+  channelNavigation,
   collapsed,
   onToggle,
 }: SidebarDesktopShellProps) {
@@ -52,11 +53,13 @@ export function SidebarDesktopShell({
             <SidebarPaneHeader onCollapse={onToggle} />
           </SidebarHeader>
           <SidebarContent className="min-w-0 flex-1 overflow-x-hidden px-2 pb-4">
-            <SidebarNavigationPane
-              title={navigationTitle}
-              entries={selectedEntries}
-              className="px-1"
-            />
+            {channelNavigation ?? (
+              <SidebarNavigationPane
+                title={navigationTitle}
+                entries={selectedEntries}
+                className="px-1"
+              />
+            )}
           </SidebarContent>
           <SidebarFooter className="shrink-0 p-2">
             <SidebarAccountMenu user={user} />

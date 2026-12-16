@@ -3,6 +3,7 @@
 import { DashboardWorkspaceToolbar } from '@/components/dashboard-shell/DashboardWorkspaceToolbar';
 import { DashboardWorkspaceAccountMenu } from '@/components/dashboard-shell/DashboardWorkspaceAccountMenu';
 import { SidebarTrigger } from '@/components/ui/sidebar';
+import { NotificationBell } from '@/components/in-app-channels/NotificationBell';
 
 /**
  * Global utilities for every route hosted by NextDashboardShell.
@@ -16,7 +17,12 @@ export function NextDashboardGlobalHeader() {
       start={
         <SidebarTrigger className="dashboard-workspace-chrome-control size-9 text-[var(--workspace-chrome-foreground)] hover:bg-[var(--workspace-chrome-control-hover)] hover:text-[var(--workspace-chrome-foreground)] md:flex" />
       }
-      end={<DashboardWorkspaceAccountMenu />}
+      end={
+        <>
+          <NotificationBell />
+          <DashboardWorkspaceAccountMenu />
+        </>
+      }
     />
   );
 }

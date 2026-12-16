@@ -16,7 +16,8 @@ interface DashboardViewAccessContextValue {
 
 interface DashboardViewAccessBoundaryProps extends PropsWithChildren {
   module: DashboardViewModule;
-  requiredOperation: DashboardViewOperation;
+  requiredOperation?: DashboardViewOperation;
+  access?: 'permission' | 'authenticated';
 }
 
 const DashboardViewAccessContext = createContext<DashboardViewAccessContextValue | null>(null);
@@ -25,11 +26,17 @@ export function DashboardViewAccessBoundary({
   children,
   module,
   requiredOperation,
+  access = 'permission',
 }: DashboardViewAccessBoundaryProps) {
   const router = useRouter();
   const { hasPermission } = useAuthorization();
   const redirectedRef = useRef(false);
-  const canAccess = hasPermission(module, requiredOperation);
+  if (access === 'permission' && !requiredOperation) {
+    throw new Error('requiredOperation is required for permission-based dashboard views.');
+  }
+  const canAccess =
+    access === 'authenticated' ||
+    (requiredOperation ? hasPermission(module, requiredOperation) : false);
 
   useEffect(() => {
     if (canAccess || redirectedRef.current) return;

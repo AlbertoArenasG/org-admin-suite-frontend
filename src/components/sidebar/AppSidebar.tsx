@@ -4,6 +4,7 @@ import * as React from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { SidebarDesktopShell } from '@/components/sidebar/SidebarDesktopShell';
+import { ChannelNavigationPane } from '@/components/in-app-channels/ChannelNavigationPane';
 import { SidebarMobileShell } from '@/components/sidebar/SidebarMobileShell';
 import { useSidebarNavigation } from '@/components/sidebar/useSidebarNavigation';
 import { Sidebar, useSidebar } from '@/components/ui/sidebar';
@@ -26,6 +27,10 @@ export function AppSidebar({ className, ...props }: React.ComponentProps<typeof 
   const selectedGroup = groups.find((group) => group.id === selectedGroupId);
   const navigationTitle =
     selectedGroupId === 'dashboard' ? dashboard.title : (selectedGroup?.title ?? dashboard.title);
+  const channelNavigation =
+    selectedGroupId === 'collaboration' ? (
+      <ChannelNavigationPane onNavigate={() => isMobile && setOpenMobile(false)} />
+    ) : undefined;
 
   const sidebarUser = React.useMemo(() => {
     if (!authUser) {
@@ -75,6 +80,7 @@ export function AppSidebar({ className, ...props }: React.ComponentProps<typeof 
           onSelectGroup={handleSelectGroup}
           user={sidebarUser}
           logoAlt={t('logoAlt', { defaultValue: 'Company logo' })}
+          channelNavigation={channelNavigation}
           onClose={closeMobileNavigation}
         />
       ) : (
@@ -87,6 +93,7 @@ export function AppSidebar({ className, ...props }: React.ComponentProps<typeof 
           onSelectGroup={handleSelectGroup}
           user={sidebarUser}
           logoAlt={t('logoAlt', { defaultValue: 'Company logo' })}
+          channelNavigation={channelNavigation}
           collapsed={collapsed}
           onToggle={toggleSidebar}
         />

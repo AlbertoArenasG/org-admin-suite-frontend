@@ -8,6 +8,7 @@ import {
   FlaskConical,
   LayoutDashboard,
   Mail,
+  MessagesSquare,
   PlusCircle,
   Receipt,
   Send,
@@ -324,6 +325,20 @@ export const sidebarNavigationGroups: SidebarNavigationGroupDefinition[] = [
         href: '/dashboard/portal/services',
         icon: ClipboardList,
         matchesPathname: isExactPath('/dashboard/portal/services'),
+      },
+    ],
+  },
+  {
+    id: 'collaboration',
+    labelKey: 'collaboration',
+    icon: MessagesSquare,
+    entries: [
+      {
+        id: 'channels',
+        labelKey: 'channels',
+        href: '/dashboard/channels',
+        icon: MessagesSquare,
+        matchesPathname: startsWith('/dashboard/channels'),
       },
     ],
   },

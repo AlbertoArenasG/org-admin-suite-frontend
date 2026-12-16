@@ -19,6 +19,18 @@ export type DashboardShellResolution =
 
 const nextDashboardShellRoutes: readonly DashboardShellMigrationEntry[] = [
   {
+    matches: (pathname) =>
+      pathname === '/dashboard/channels' || /^\/dashboard\/channels\/[^/]+$/.test(pathname),
+    config: {
+      breadcrumbs: [
+        { label: 'Panel', labelKey: 'dashboard', href: '/dashboard', hideOnDesktop: true },
+        { label: 'Colaboración', labelKey: 'collaboration' },
+        { label: 'Canales', labelKey: 'channels' },
+      ],
+      scrollMode: 'table-workspace',
+    },
+  },
+  {
     matches: (pathname) => pathname === '/dashboard/billing/customer-service-records',
     config: {
       breadcrumbs: [

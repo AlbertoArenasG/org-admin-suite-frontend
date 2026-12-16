@@ -1,6 +1,8 @@
 {
   "home": "Inicio",
   "dashboard": "Panel",
+  "collaboration": "Colaboración",
+  "channels": "Canales",
   "billing": "Facturación",
   "billingCustomerServiceRecords": "Registros de servicio a clientes",
   "billingCustomerServiceRecordDetail": "Registro de servicio",

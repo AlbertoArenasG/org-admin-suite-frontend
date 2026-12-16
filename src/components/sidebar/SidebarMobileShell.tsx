@@ -20,6 +20,7 @@ export function SidebarMobileShell({
   onSelectGroup,
   user,
   logoAlt,
+  channelNavigation,
   onClose,
 }: SidebarMobileShellProps) {
   return (
@@ -43,12 +44,14 @@ export function SidebarMobileShell({
             orientation="horizontal"
           />
         </div>
-        <SidebarNavigationPane
-          title={navigationTitle}
-          entries={selectedEntries}
-          onNavigate={onClose}
-          className="px-1"
-        />
+        {channelNavigation ?? (
+          <SidebarNavigationPane
+            title={navigationTitle}
+            entries={selectedEntries}
+            onNavigate={onClose}
+            className="px-1"
+          />
+        )}
       </SidebarContent>
       <SidebarFooter className="p-2">
         <SidebarAccountMenu user={user} onNavigate={onClose} />

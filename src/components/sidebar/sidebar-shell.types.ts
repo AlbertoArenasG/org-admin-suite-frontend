@@ -19,4 +19,5 @@ export type SidebarNavigationShellProps = {
   onSelectGroup: (groupId: SidebarGroupId) => void;
   user: SidebarUser;
   logoAlt: string;
+  channelNavigation?: React.ReactNode;
 };

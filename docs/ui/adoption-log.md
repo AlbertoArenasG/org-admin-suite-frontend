@@ -256,3 +256,7 @@ Las futuras entradas deben incluir:
   mediante toast después de cerrarse.
 - Specs: `dashboard-shell-migration` y `editable-resource-form-foundation`.
 - Compatibilidad temporal: ninguna.
+
+# 2026-12-16 — Canales dentro de Next Dashboard
+
+Se incorpora [la receta de canales](recipes/in-app-channels.md): navegación dinámica en el pane de Colaboración, historial con ventana cronológica y enlaces profundos, administración por permisos y bandeja de avisos en la barra global. Se conservan el rail, el sheet móvil, los tokens y los límites de scroll del shell actual.

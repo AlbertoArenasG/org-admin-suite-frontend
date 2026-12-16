@@ -8,7 +8,8 @@ export type SidebarGroupId =
   | 'directory'
   | 'communication'
   | 'configuration'
-  | 'administration';
+  | 'administration'
+  | 'collaboration';
 
 export type SidebarNavigationEntryId =
   | 'dashboard'
@@ -42,7 +43,8 @@ export type SidebarNavigationEntryId =
   | 'serviceEntrySurveys'
   | 'servicePackagesRecords'
   | 'portalServices'
-  | 'billingCustomerServiceRecords';
+  | 'billingCustomerServiceRecords'
+  | 'channels';
 
 export interface SidebarNavigationAuthorization {
   hasModule: (module: string) => boolean;

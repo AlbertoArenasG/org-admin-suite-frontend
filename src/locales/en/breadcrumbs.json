@@ -1,6 +1,8 @@
 {
   "home": "Home",
   "dashboard": "Dashboard",
+  "collaboration": "Collaboration",
+  "channels": "Channels",
   "billing": "Billing",
   "billingCustomerServiceRecords": "Customer service records",
   "billingCustomerServiceRecordDetail": "Service record",

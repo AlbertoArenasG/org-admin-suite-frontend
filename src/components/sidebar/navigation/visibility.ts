@@ -38,6 +38,7 @@ export function resolveSidebarNavigationVisibility(
   return {
     dashboard: true,
     dashboardPlayground: authorization.isMasterAdmin,
+    channels: true,
     billingCustomerServiceRecords: authorization.hasPermission(
       'BILLING_CUSTOMER_SERVICE_RECORDS',
       'READ'

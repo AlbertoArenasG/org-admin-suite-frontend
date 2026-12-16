@@ -19,6 +19,7 @@ import billingCustomerServiceRecordsReducer from '@/features/billing-customer-se
 import customerServiceRecordsClientAccessReducer from '@/features/customer-service-records-client-access/customerServiceRecordsClientAccessSlice';
 import userRegistrationInvitationsReducer from '@/features/user-registration-invitations/userRegistrationInvitationsSlice';
 import userCustomerRelationshipsReducer from '@/features/user-customer-relationships/userCustomerRelationshipsSlice';
+import inAppChannelsReducer from '@/features/in-app-channels/inAppChannelsSlice';
 
 /**
  * Central Redux store setup. Extend the reducer map as new slices are added.
@@ -45,6 +46,7 @@ export const store = configureStore({
     customerServiceRecordsClientAccess: customerServiceRecordsClientAccessReducer,
     userRegistrationInvitations: userRegistrationInvitationsReducer,
     userCustomerRelationships: userCustomerRelationshipsReducer,
+    inAppChannels: inAppChannelsReducer,
   },
   devTools: process.env.NODE_ENV !== 'production',
 });

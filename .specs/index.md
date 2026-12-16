@@ -1,5 +1,7 @@
 # Frontend Specs Index
 
+- [in-app-channels-frontend](./2026/2026-12/2026-12-16_2100_in-app-channels-frontend/00-definition.md) - Completada; validación manual confirmada por el usuario
+
 - [customer-service-record-xlsx-reports-frontend](./2026/2026-12/2026-12-03_2008_customer-service-record-xlsx-reports-frontend/00-definition.md) - Completada; validación manual confirmada por el usuario
 
 - [customer-service-record-list-filters-frontend](./2026/2026-12/2026-12-02_2300_customer-service-record-list-filters-frontend/00-definition.md) - Completada; validación manual confirmada por el usuario

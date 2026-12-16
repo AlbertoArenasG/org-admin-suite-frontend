@@ -26,6 +26,7 @@ import customerServiceRecordsEn from '@/locales/en/customerServiceRecords.json';
 import billingCustomerServiceRecordsEn from '@/locales/en/billingCustomerServiceRecords.json';
 import userRegistrationInvitationsEn from '@/locales/en/userRegistrationInvitations.json';
 import clientAccessServicesEn from '@/locales/en/clientAccessServices.json';
+import inAppChannelsEn from '@/locales/en/inAppChannels.json';
 import commonEs from '@/locales/es/common.json';
 import navEs from '@/locales/es/nav.json';
 import breadcrumbsEs from '@/locales/es/breadcrumbs.json';
@@ -51,6 +52,7 @@ import customerServiceRecordsEs from '@/locales/es/customerServiceRecords.json';
 import billingCustomerServiceRecordsEs from '@/locales/es/billingCustomerServiceRecords.json';
 import userRegistrationInvitationsEs from '@/locales/es/userRegistrationInvitations.json';
 import clientAccessServicesEs from '@/locales/es/clientAccessServices.json';
+import inAppChannelsEs from '@/locales/es/inAppChannels.json';
 
 const FALLBACK_LANGUAGE = 'es';
 export const LANGUAGE_STORAGE_KEY = 'preferred-language';
@@ -82,6 +84,7 @@ const resources = {
     billingCustomerServiceRecords: billingCustomerServiceRecordsEn,
     userRegistrationInvitations: userRegistrationInvitationsEn,
     clientAccessServices: clientAccessServicesEn,
+    inAppChannels: inAppChannelsEn,
   },
   es: {
     common: commonEs,
@@ -109,6 +112,7 @@ const resources = {
     billingCustomerServiceRecords: billingCustomerServiceRecordsEs,
     userRegistrationInvitations: userRegistrationInvitationsEs,
     clientAccessServices: clientAccessServicesEs,
+    inAppChannels: inAppChannelsEs,
   },
 };
 
@@ -162,6 +166,7 @@ export function initI18n(): I18nInstance {
         'billingCustomerServiceRecords',
         'userRegistrationInvitations',
         'clientAccessServices',
+        'inAppChannels',
       ],
       defaultNS: 'common',
       interpolation: {
